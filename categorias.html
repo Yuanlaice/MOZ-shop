@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorias - MozShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C3AED',
+            secondary: '#F59E0B',
+            background: '#FAFAFA'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #FAFAFA; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', sans-serif; }
+    .drawer-open { overflow: hidden; }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-gray-900">
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-primary text-white shadow-sm">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2">
+        <button id="menu-toggle-button" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white" title="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-white font-heading text-lg font-black text-primary">M</div>
+          <div class="leading-none">
+            <p class="font-heading text-sm font-black">MozShop</p>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-violet-100">Categorias</p>
+          </div>
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="favoritos.html" class="rounded-xl border border-white/20 bg-white/10 p-2 text-white" title="Favoritos">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L9 7.06l-1.318-1.318a4.5 4.5 0 116.364 6.364l-6.364 6.364-6.364-6.364a4.5 4.5 0 010-6.364z" /></svg>
+        </a>
+        <a href="carrinho.html" class="rounded-xl border border-white/20 bg-white/10 p-2 text-white" title="Carrinho">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg>
+        </a>
+        <a href="conta.html" class="rounded-xl bg-secondary px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-white">Conta</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="page-loader" class="fixed inset-0 z-[60] flex items-center justify-center bg-white/95 backdrop-blur-sm">
+    <div class="text-center">
+      <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      <div class="mb-2 flex items-center justify-center gap-2">
+        <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-primary font-heading text-lg font-black text-white shadow-md">M</div>
+        <span class="font-heading text-lg font-extrabold text-gray-900">Moz<span class="text-primary">Shop</span></span>
+      </div>
+      <p class="text-sm font-semibold text-gray-500">A carregar categorias...</p>
+    </div>
+  </div>
+
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-[60] hidden bg-black/50 backdrop-blur-sm"></div>
+  <aside id="mobile-drawer" class="fixed left-0 top-0 z-[70] flex h-full w-[84%] max-w-[320px] -translate-x-full flex-col border-r border-gray-200 bg-white shadow-2xl transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-gray-100 px-4 py-4">
+      <div>
+        <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-gray-400">MozShop</p>
+        <h3 class="font-heading text-base font-black text-gray-900">Menu</h3>
+      </div>
+      <button id="close-mobile-drawer" type="button" class="rounded-full bg-gray-100 p-2 text-gray-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-3 py-3">
+      <div class="space-y-1">
+        <a href="index.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>🏠</span> Início</a>
+        <a href="categorias.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>🗂️</span> Categorias</a>
+        <a href="carrinho.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>🛒</span> Carrinho</a>
+        <a href="favoritos.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>❤️</span> Favoritos</a>
+        <a href="conta.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>👤</span> Conta</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="page-content" class="mx-auto hidden max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
+    <section class="rounded-[24px] border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-primary">Explorar</p>
+          <h1 class="font-heading text-xl font-black text-gray-900">Categorias</h1>
+          <p class="mt-1 text-sm text-gray-500">Navegue pelos produtos por área de interesse.</p>
+        </div>
+        <div class="rounded-2xl border border-gray-200 bg-gray-50 px-3 py-2">
+          <input id="category-search" type="text" placeholder="Pesquisar categoria" class="w-full bg-transparent text-sm outline-none sm:w-56" />
+        </div>
+      </div>
+      <div id="category-list" class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4"></div>
+    </section>
+
+    <section class="rounded-[24px] border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+      <div class="mb-3 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-gray-400">Resultados</p>
+          <h2 id="category-results-title" class="font-heading text-base font-black text-gray-900">Todos os produtos</h2>
+        </div>
+        <span id="category-results-count" class="text-sm font-semibold text-gray-500">0</span>
+      </div>
+      <div id="category-products" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4"></div>
+      <div id="category-empty" class="hidden rounded-2xl border border-dashed border-gray-200 bg-gray-50 py-8 text-center text-sm text-gray-600">Nenhum produto encontrado para esta categoria.</div>
+    </section>
+  </main>
+
+  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur md:hidden" style="padding-bottom: env(safe-area-inset-bottom);">
+    <div class="mx-auto flex max-w-[1400px] items-center justify-between px-3 py-2">
+      <a href="index.html" data-nav-target="home" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1v-9.5z" /></svg>
+        <span>Início</span>
+      </a>
+      <a href="categorias.html" data-nav-target="categories" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-primary bg-violet-50 font-bold">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <span>Categorias</span>
+      </a>
+      <a href="carrinho.html" data-nav-target="cart" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg>
+        <span>Carrinho</span>
+      </a>
+      <a href="favoritos.html" data-nav-target="favorites" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L9 7.06l-1.318-1.318a4.5 4.5 0 116.364 6.364l-6.364 6.364-6.364-6.364a4.5 4.5 0 010-6.364z" /></svg>
+        <span>Favoritos</span>
+      </a>
+      <a href="conta.html" data-nav-target="account" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.121A3 3 0 016.5 16h11a3 3 0 011.379.121M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 8a6 6 0 10-12 0" /></svg>
+        <span>Conta</span>
+      </a>
+    </div>
+  </nav>
+
+  <script type="module">
+    import { loadProducts, filterProductsList } from './src/catalogo.js';
+    import { initProtectedPage } from './src/protected-loader.js';
+
+    const categories = [
+      { key: 'todos', label: 'Todos', icon: '✦' },
+      { key: 'roupa', label: 'Moda', icon: '👕' },
+      { key: 'celulares', label: 'Celulares', icon: '📱' },
+      { key: 'tecnologia', label: 'Tecnologia', icon: '💻' },
+      { key: 'casa', label: 'Casa', icon: '🏠' },
+      { key: 'beleza', label: 'Beleza', icon: '✨' },
+      { key: 'alimentacao', label: 'Alimentação', icon: '🍽️' },
+      { key: 'acessorios', label: 'Acessórios', icon: '👜' },
+      { key: 'automoveis', label: 'Automóveis', icon: '🚗' },
+      { key: 'livros', label: 'Livros', icon: '📚' }
+    ];
+
+    const listEl = document.getElementById('category-list');
+    const productsEl = document.getElementById('category-products');
+    const emptyEl = document.getElementById('category-empty');
+    const countEl = document.getElementById('category-results-count');
+    const titleEl = document.getElementById('category-results-title');
+    const searchInput = document.getElementById('category-search');
+    const menuToggleButton = document.getElementById('menu-toggle-button');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+    const closeMobileDrawerButton = document.getElementById('close-mobile-drawer');
+    const bottomNavButtons = document.querySelectorAll('[data-nav-target]');
+    const { hideLoader } = initProtectedPage({ loaderId: 'page-loader', contentId: 'page-content' });
+
+    let products = [];
+    let selectedCategory = 'todos';
+
+    function setActiveNav(target) {
+      bottomNavButtons.forEach(btn => {
+        const isActive = btn.dataset.navTarget === target;
+        btn.classList.toggle('text-primary', isActive);
+        btn.classList.toggle('bg-violet-50', isActive);
+        btn.classList.toggle('font-bold', isActive);
+        btn.classList.toggle('text-gray-600', !isActive);
+      });
+    }
+
+    function openMobileDrawer() {
+      mobileDrawer.classList.remove('-translate-x-full');
+      mobileDrawerOverlay.classList.remove('hidden');
+      document.body.classList.add('drawer-open');
+    }
+
+    function closeMobileDrawer() {
+      mobileDrawer.classList.add('-translate-x-full');
+      mobileDrawerOverlay.classList.add('hidden');
+      document.body.classList.remove('drawer-open');
+    }
+
+    function renderCategories() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      const filtered = categories.filter(category => category.label.toLowerCase().includes(query) || category.key.toLowerCase().includes(query));
+      listEl.innerHTML = filtered.map(category => `
+        <button data-category="${category.key}" class="rounded-2xl border ${selectedCategory === category.key ? 'border-primary bg-violet-50 text-primary' : 'border-gray-200 bg-white text-gray-700'} px-3 py-3 text-left text-sm font-semibold transition-all">
+          <div class="mb-2 text-xl">${category.icon}</div>
+          <div>${category.label}</div>
+        </button>
+      `).join('');
+      listEl.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => {
+          selectedCategory = button.dataset.category;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const visible = filterProductsList(products, selectedCategory, 'todas');
+      countEl.textContent = `${visible.length} produto(s)`;
+      titleEl.textContent = selectedCategory === 'todos' ? 'Todos os produtos' : categories.find(item => item.key === selectedCategory)?.label || 'Categoria';
+      if (visible.length === 0) {
+        emptyEl.classList.remove('hidden');
+        productsEl.innerHTML = '';
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      productsEl.innerHTML = visible.slice(0, 12).map(product => `
+        <a href="produto.html?id=${product.id}" class="rounded-2xl border border-gray-200 bg-white p-2.5 shadow-sm transition-all hover:-translate-y-0.5">
+          <div class="mb-2 flex h-24 items-center justify-center rounded-xl bg-violet-50 text-2xl">📦</div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">${product.categoria || 'Produto'}</p>
+          <h3 class="mt-1 font-heading text-sm font-bold text-gray-900">${product.nome || 'Produto'}</h3>
+          <p class="mt-1 text-sm font-black text-primary">${Number(product.preco || 0).toLocaleString('pt-MZ')} MZN</p>
+        </a>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', renderCategories);
+    menuToggleButton?.addEventListener('click', openMobileDrawer);
+    closeMobileDrawerButton?.addEventListener('click', closeMobileDrawer);
+    mobileDrawerOverlay?.addEventListener('click', closeMobileDrawer);
+    document.querySelectorAll('.drawer-link').forEach(link => link.addEventListener('click', closeMobileDrawer));
+    bottomNavButtons.forEach(btn => {
+      btn.addEventListener('click', (event) => {
+        const target = btn.dataset.navTarget;
+        setActiveNav(target);
+        if (target === 'home') {
+          event.preventDefault(); window.location.href = 'index.html';
+        } else if (target === 'cart') {
+          event.preventDefault(); window.location.href = 'carrinho.html';
+        } else if (target === 'favorites') {
+          event.preventDefault(); window.location.href = 'favoritos.html';
+        } else if (target === 'account') {
+          event.preventDefault(); window.location.href = 'conta.html';
+        }
+      });
+    });
+
+    setActiveNav('categories');
+    const allProducts = await loadProducts();
+    products = allProducts;
+    renderCategories();
+    renderProducts();
+    hideLoader();
+  </script>
+</body>
+</html>

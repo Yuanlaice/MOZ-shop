@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Afiliado - MozShop</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C3AED',
+            secondary: '#F59E0B',
+            background: '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAFA;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Manrope', sans-serif;
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen flex flex-col antialiased">
+
+  <!-- Main Protection Loader -->
+  <div id="afiliado-loader" class="fixed inset-0 z-[60] flex items-center justify-center bg-white/95 backdrop-blur-sm">
+    <div class="text-center">
+      <div class="h-12 w-12 bg-primary/20 rounded-full border-4 border-primary border-t-transparent animate-spin mx-auto mb-4"></div>
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <div class="h-8 w-8 rounded-xl bg-primary text-white flex items-center justify-center font-heading font-black text-lg shadow-md">M</div>
+        <span class="font-heading font-extrabold text-lg text-gray-900">Moz<span class="text-primary">Shop</span></span>
+      </div>
+      <p class="text-sm text-gray-500 font-semibold">A preparar o painel do afiliado...</p>
+    </div>
+  </div>
+
+  <!-- Header (Solid Purple Shopee-style) -->
+  <header class="bg-primary text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 group" id="nav-logo">
+        <div class="h-9 w-9 rounded-xl bg-white text-primary flex items-center justify-center font-heading font-black text-xl shadow-md group-hover:scale-105 transition-transform duration-300">
+          M
+        </div>
+        <span class="font-heading font-extrabold text-xl tracking-tight text-white">
+          Moz<span class="text-secondary">Shop</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-4">
+        <div class="relative" id="user-menu-container">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Area -->
+  <main id="main-dashboard" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+    <div class="rounded-[28px] border border-gray-200 bg-white shadow-xl overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-[280px,minmax(0,1fr)]">
+
+        <aside class="bg-[#3A0C7A] text-white min-h-[520px]">
+          <div class="p-5 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="h-12 w-12 rounded-2xl bg-white text-primary flex items-center justify-center font-heading font-black text-lg shadow-md">A</div>
+              <div>
+                <div class="font-heading font-extrabold text-base">Central do Afiliado</div>
+                <div class="text-[10px] uppercase tracking-wider text-violet-200">MozShop</div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="p-4 space-y-2">
+            <button data-section="overview" class="sidebar-link w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-bold transition-all duration-200 bg-white/10 text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12l8-8 8 8M6 10v10h12V10" /></svg>
+              <span>Visão Geral</span>
+            </button>
+            <button data-section="generate-link" class="sidebar-link w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-bold transition-all duration-200 text-violet-100 hover:bg-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 105.656 5.656l-4.243 4.243a4 4 0 11-5.656-5.656l1.414-1.414" /><path stroke-linecap="round" stroke-linejoin="round" d="M10.172 13.828a4 4 0 01-5.656-5.656l4.243-4.243a4 4 0 115.656 5.656l-1.414 1.414" /></svg>
+              <span>Gerar Link</span>
+            </button>
+            <button data-section="links" class="sidebar-link w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-bold transition-all duration-200 text-violet-100 hover:bg-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" /></svg>
+              <span>Os Meus Links</span>
+            </button>
+            <button data-section="commissions" class="sidebar-link w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-bold transition-all duration-200 text-violet-100 hover:bg-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.657 0 3 .895 3 2m-3-2V6m0 12v2m-5-8H4m16 0h-3" /></svg>
+              <span>Comissões</span>
+            </button>
+          </nav>
+        </aside>
+
+        <div class="p-6 lg:p-8 bg-[#FAFAFA]">
+          <section id="section-overview" class="panel-section">
+            <div class="mb-6">
+              <h1 class="font-heading font-extrabold text-3xl text-gray-950 mb-1">Painel do Afiliado</h1>
+              <p class="text-sm text-gray-500">Acompanhe as suas divulgações, cliques e comissões ganhas</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+              <div class="bg-violet-50/80 border border-violet-100 rounded-3xl shadow-md p-4 ring-1 ring-white/60">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-violet-100 text-primary shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M9 9l-4 2m4-2L7 5" /></svg>
+                  </span>
+                  <span class="text-[10px] font-bold text-primary bg-violet-100 border border-violet-200 px-2 py-1 rounded-full">Cliques</span>
+                </div>
+                <p class="text-[10px] font-bold text-primary uppercase tracking-wider mb-2">Total de Cliques</p>
+                <div id="stat-clicks" class="font-heading font-extrabold text-3xl text-primary">0</div>
+              </div>
+
+              <div class="bg-green-50/80 border border-green-100 rounded-3xl shadow-md p-4 ring-1 ring-white/60">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-green-100 text-green-700 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.657 0 3 .895 3 2m-3-2V6m0 12v2m-5-8H4m16 0h-3" /></svg>
+                  </span>
+                  <span class="text-[10px] font-bold text-green-700 bg-green-100 border border-green-200 px-2 py-1 rounded-full">Disponível</span>
+                </div>
+                <p class="text-[10px] font-bold text-green-800 uppercase tracking-wider mb-2">Total Ganho</p>
+                <div id="stat-earnings" class="font-heading font-extrabold text-3xl text-green-700">0 MZN</div>
+              </div>
+
+              <div class="bg-amber-50/80 border border-amber-100 rounded-3xl shadow-md p-4 ring-1 ring-white/60">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  </span>
+                  <span class="text-[10px] font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2 py-1 rounded-full">A aguardar</span>
+                </div>
+                <p class="text-[10px] font-bold text-amber-800 uppercase tracking-wider mb-2">Total Pendente</p>
+                <div id="stat-pending" class="font-heading font-extrabold text-3xl text-amber-700">0 MZN</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-md p-5">
+              <h2 class="font-heading font-extrabold text-xl text-gray-900 mb-4">Atalhos Rápidos</h2>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" data-section-target="generate-link" class="inline-flex items-center gap-2 bg-secondary text-white font-heading font-extrabold text-[10px] uppercase tracking-wider px-4 py-2.5 rounded-xl hover:bg-amber-600 shadow-md shadow-amber-200 transition-all duration-300 cursor-pointer">Gerar Novo Link</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="section-generate-link" class="panel-section hidden">
+            <div class="mb-6">
+              <h1 class="font-heading font-extrabold text-3xl text-gray-950 mb-1">Gerar Link</h1>
+              <p class="text-sm text-gray-500">Escolhe um produto e gera um link de divulgação para o teu público.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-md overflow-hidden">
+              <div class="bg-primary px-5 py-4 sm:px-6 flex items-center justify-between gap-3">
+                <h2 class="font-heading font-extrabold text-xl text-white">Gerar Novo Link</h2>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-primary bg-white px-2.5 py-1 rounded-full">Produtos ativos</span>
+              </div>
+              <div class="p-6 sm:p-8">
+                <div id="link-generator-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <div id="link-generator-empty" class="hidden text-center py-12">
+                  <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-primary shadow-sm mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 21h4M12 3v18m8-8H4" /></svg>
+                  </div>
+                  <h3 class="font-heading font-extrabold text-lg text-gray-900 mb-1">Nenhum produto disponível</h3>
+                  <p class="text-sm text-gray-500">Ainda não existem produtos disponíveis para divulgação.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="section-links" class="panel-section hidden">
+            <div class="mb-6">
+              <h1 class="font-heading font-extrabold text-3xl text-gray-950 mb-1">Os Meus Links</h1>
+              <p class="text-sm text-gray-500">Consulta e partilha os links que já criaste para cada produto.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-md">
+              <h2 class="font-heading font-bold text-xl text-gray-900 mb-6">Os Meus Links de Divulgação</h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-600 border-collapse">
+                  <thead class="bg-violet-50 text-primary text-[10px] font-bold uppercase tracking-wider border-b border-violet-100">
+                    <tr>
+                      <th class="p-3 pl-4">Produto</th>
+                      <th class="p-3">Código</th>
+                      <th class="p-3 text-center">Cliques</th>
+                      <th class="p-3 pr-4 text-right">Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="links-list" class="divide-y divide-gray-100"></tbody>
+                </table>
+              </div>
+
+              <div id="links-empty" class="hidden text-center py-12">
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-primary shadow-sm mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 105.656 5.656l-4.243 4.243a4 4 0 11-5.656-5.656l1.414-1.414" /><path stroke-linecap="round" stroke-linejoin="round" d="M10.172 13.828a4 4 0 01-5.656-5.656l4.243-4.243a4 4 0 115.656 5.656l-1.414 1.414" /></svg>
+                </div>
+                <h3 class="font-heading font-extrabold text-lg text-gray-900 mb-1">Gera o teu primeiro link</h3>
+                <p class="text-sm text-gray-500">Gera o teu primeiro link e começa a ganhar.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="section-commissions" class="panel-section hidden">
+            <div class="mb-6">
+              <h1 class="font-heading font-extrabold text-3xl text-gray-950 mb-1">Comissões</h1>
+              <p class="text-sm text-gray-500">Acompanhe o estado das comissões atribuídas às tuas vendas.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-md">
+              <h2 class="font-heading font-bold text-xl text-gray-900 mb-6">As Minhas Comissões</h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-600 border-collapse">
+                  <thead class="bg-amber-50 text-amber-800 text-[10px] font-bold uppercase tracking-wider border-b border-amber-100">
+                    <tr>
+                      <th class="p-3 pl-4">Produto</th>
+                      <th class="p-3">Valor</th>
+                      <th class="p-3 text-center">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="commissions-list" class="divide-y divide-gray-100"></tbody>
+                </table>
+              </div>
+
+              <div id="commissions-empty" class="hidden text-center py-12">
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 shadow-sm mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </div>
+                <h3 class="font-heading font-extrabold text-lg text-gray-900 mb-1">Ainda não há comissões</h3>
+                <p class="text-sm text-gray-500">As comissões aparecerão aqui quando houver vendas atribuídas.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Firebase Script Integration -->
+  <script type="module">
+    import { auth, db } from './src/firebase.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { collection, query, where, getDocs, doc, getDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { initProtectedPage } from './src/protected-loader.js';
+
+    const afiliadoLoader = document.getElementById('afiliado-loader');
+    
+    // Stats elements
+    const statClicks = document.getElementById('stat-clicks');
+    const statEarnings = document.getElementById('stat-earnings');
+    const statPending = document.getElementById('stat-pending');
+
+    // List elements
+    const linksList = document.getElementById('links-list');
+    const linksEmpty = document.getElementById('links-empty');
+    const commissionsList = document.getElementById('commissions-list');
+    const commissionsEmpty = document.getElementById('commissions-empty');
+    const linkGeneratorList = document.getElementById('link-generator-list');
+    const linkGeneratorEmpty = document.getElementById('link-generator-empty');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+    const panelSections = document.querySelectorAll('.panel-section');
+    const sectionActionButtons = document.querySelectorAll('[data-section-target]');
+
+    let currentUser = null;
+    const { hideLoader } = initProtectedPage({ loaderId: 'afiliado-loader', contentId: 'main-dashboard' });
+
+    function showSection(sectionKey) {
+      panelSections.forEach(section => {
+        const shouldShow = section.id === `section-${sectionKey}`;
+        section.classList.toggle('hidden', !shouldShow);
+      });
+
+      sidebarLinks.forEach(link => {
+        const isActive = link.dataset.section === sectionKey;
+        link.classList.toggle('bg-white/10', isActive);
+        link.classList.toggle('text-white', isActive);
+        link.classList.toggle('text-violet-100', !isActive);
+        link.classList.toggle('hover:bg-white/10', true);
+      });
+    }
+
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', () => showSection(link.dataset.section));
+    });
+
+    sectionActionButtons.forEach(button => {
+      button.addEventListener('click', () => showSection(button.dataset.sectionTarget));
+    });
+
+    // Decimal formatter
+    function formatPrice(price) {
+      return new Intl.NumberFormat('pt-MZ', { style: 'decimal', minimumFractionDigits: 0 }).format(price) + ' MZN';
+    }
+
+    function generateRefCode() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    async function ensureAffiliateLinkForProduct(productId) {
+      const existingQuery = query(
+        collection(db, 'links_afiliado'),
+        where('afiliadoId', '==', currentUser.uid),
+        where('produtoId', '==', productId),
+        where('ativo', '==', true)
+      );
+      const existingSnap = await getDocs(existingQuery);
+
+      if (!existingSnap.empty) {
+        return existingSnap.docs[0].data().codigo;
+      }
+
+      const code = generateRefCode();
+      await addDoc(collection(db, 'links_afiliado'), {
+        codigo: code,
+        afiliadoId: currentUser.uid,
+        produtoId: productId,
+        cliques: 0,
+        ativo: true,
+        criadoEm: serverTimestamp()
+      });
+
+      return code;
+    }
+
+    function renderGeneratedLinkCard(productId, link, button) {
+      const wrapper = button.closest('.space-y-2');
+      const input = wrapper.querySelector('input');
+      const copyBtn = wrapper.querySelector('.btn-copy-link-generator');
+      input.value = link;
+      copyBtn.dataset.link = link;
+      copyBtn.classList.remove('hidden');
+      button.textContent = 'Link pronto';
+      button.disabled = true;
+      button.classList.add('opacity-80');
+    }
+
+    // Check Auth & role
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      try {
+        const userDoc = await getDoc(doc(db, 'utilizadores', user.uid));
+        if (userDoc.exists() && userDoc.data().papeis.includes('afiliado')) {
+          currentUser = user;
+          
+          // Render header user menu
+          const data = userDoc.data();
+          const name = data.nome || 'Afiliado';
+          const roles = data.papeis || [];
+          const isAdmin = data.isAdmin || false;
+          
+          let dropdownItems = `<a href="conta.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-violet-50 font-medium transition-colors">Minha Conta</a>`;
+          if (roles.includes('vendedor')) {
+            dropdownItems += `<a href="painel-vendedor.html" class="block px-4 py-2.5 text-xs text-primary font-semibold hover:bg-violet-50 transition-colors border-t border-gray-100">Painel de Vendedor</a>`;
+          }
+          if (roles.includes('afiliado')) {
+            dropdownItems += `<a href="painel-afiliado.html" class="block px-4 py-2.5 text-xs text-amber-600 font-semibold hover:bg-amber-50 transition-colors border-t border-gray-100">Painel de Afiliado</a>`;
+          }
+          if (isAdmin) {
+            dropdownItems += `<a href="admin.html" class="block px-4 py-2.5 text-xs text-purple-700 font-semibold hover:bg-purple-50 transition-colors border-t border-gray-100">Painel Admin</a>`;
+          }
+          dropdownItems += `<button id="btn-logout-header" class="w-full text-left block px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 font-semibold transition-colors border-t border-gray-100 cursor-pointer">Sair</button>`;
+
+          const userMenuContainer = document.getElementById('user-menu-container');
+          if (userMenuContainer) {
+            userMenuContainer.innerHTML = `
+              <div class="relative group">
+                <button class="inline-flex items-center gap-1.5 bg-transparent hover:bg-white/10 text-white font-semibold text-xs py-1.5 px-2.5 rounded-xl transition-all duration-200 cursor-pointer outline-none">
+                  <div class="h-7 w-7 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                    ${name.charAt(0).toUpperCase()}
+                  </div>
+                  <span class="hidden sm:inline font-bold text-xs">Olá, ${name.split(' ')[0]}</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div class="absolute right-0 mt-1 w-48 bg-white border border-gray-200 rounded-2xl shadow-xl py-1.5 hidden group-hover:block z-50">
+                  ${dropdownItems}
+                </div>
+              </div>
+            `;
+            document.getElementById('btn-logout-header')?.addEventListener('click', async () => {
+              import("https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js").then(async ({ signOut }) => {
+                await signOut(auth);
+                window.location.href = 'index.html';
+              });
+            });
+          }
+
+          hideLoader();
+          showSection('overview');
+          await loadAffiliateDashboard();
+        } else {
+          // Not afiliado
+          window.location.href = 'conta.html';
+        }
+      } catch (err) {
+        console.error("Erro ao verificar afiliado:", err);
+        window.location.href = 'conta.html';
+      }
+    });
+
+    async function loadAffiliateLinkGenerator() {
+      try {
+        linkGeneratorList.innerHTML = '';
+
+        const productQuery = query(
+          collection(db, 'produtos'),
+          where('ativo', '==', true),
+          where('aprovado', '==', true)
+        );
+        const productSnap = await getDocs(productQuery);
+
+        const productsToShow = [];
+        for (const productDoc of productSnap.docs) {
+          const product = { id: productDoc.id, ...productDoc.data() };
+
+          if (!product.lojaId) {
+            productsToShow.push(product);
+            continue;
+          }
+
+          const lojaDoc = await getDoc(doc(db, 'lojas', product.lojaId));
+          if (!lojaDoc.exists() || lojaDoc.data().donoId !== currentUser.uid) {
+            productsToShow.push(product);
+          }
+        }
+
+        if (productsToShow.length === 0) {
+          linkGeneratorEmpty.classList.remove('hidden');
+          return;
+        }
+
+        linkGeneratorEmpty.classList.add('hidden');
+
+        for (const product of productsToShow) {
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl border border-gray-200 p-4 shadow-sm hover:shadow-md transition-all duration-200';
+
+          const locationStr = [product.cidade, product.provincia].filter(Boolean).join(', ') || 'Moçambique';
+          const priceLabel = formatPrice(product.preco || 0);
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[9px] font-bold text-primary uppercase tracking-wider bg-violet-50 border border-violet-100 px-2 py-1 rounded-full">${product.categoria || 'Produto'}</span>
+              <span class="text-[9px] font-bold text-gray-500">📍 ${locationStr}</span>
+            </div>
+            <h3 class="font-heading font-extrabold text-sm text-gray-900 mb-2 line-clamp-2">${product.nome || 'Produto'}</h3>
+            <div class="text-sm sm:text-base font-black text-primary mb-3">${priceLabel}</div>
+            <div class="space-y-2">
+              <div class="flex gap-2">
+                <input type="text" readonly value="" placeholder="Link ainda não gerado" class="flex-grow bg-violet-50/60 border border-violet-100 rounded-xl px-3 py-2 text-[10px] font-semibold text-gray-700 outline-none">
+                <button data-link="" class="btn-copy-link-generator hidden bg-primary hover:bg-violet-700 text-white font-bold text-[9px] uppercase px-2.5 py-2 rounded-lg transition-all duration-200 cursor-pointer">
+                  Copiar
+                </button>
+              </div>
+              <button data-product-id="${product.id}" class="btn-generate-link bg-secondary text-white font-heading font-extrabold text-[10px] tracking-wider uppercase px-3 py-2 rounded-xl hover:bg-amber-600 transition-all duration-300 w-full cursor-pointer shadow-md shadow-amber-200">
+                Gerar Link
+              </button>
+            </div>
+          `;
+
+          linkGeneratorList.appendChild(card);
+        }
+
+        document.querySelectorAll('.btn-copy-link-generator').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            const link = e.currentTarget.dataset.link;
+            await navigator.clipboard.writeText(link);
+            e.currentTarget.textContent = 'Copiado!';
+            e.currentTarget.classList.replace('bg-violet-100', 'bg-green-600');
+            e.currentTarget.classList.replace('text-primary', 'text-white');
+            e.currentTarget.classList.remove('hover:bg-primary');
+            setTimeout(() => {
+              e.currentTarget.textContent = 'Copiar';
+              e.currentTarget.classList.replace('bg-green-600', 'bg-violet-100');
+              e.currentTarget.classList.replace('text-white', 'text-primary');
+              e.currentTarget.classList.add('hover:bg-primary');
+            }, 2000);
+          });
+        });
+
+        document.querySelectorAll('.btn-generate-link').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            const productId = e.currentTarget.dataset.productId;
+            const existingQuery = query(
+              collection(db, 'links_afiliado'),
+              where('afiliadoId', '==', currentUser.uid),
+              where('produtoId', '==', productId),
+              where('ativo', '==', true)
+            );
+            const existingSnap = await getDocs(existingQuery);
+            const code = existingSnap.size > 0 ? existingSnap.docs[0].data().codigo : await ensureAffiliateLinkForProduct(productId);
+            const link = `${window.location.origin}/produto.html?id=${productId}&ref=${code}`;
+            renderGeneratedLinkCard(productId, link, e.currentTarget);
+          });
+        });
+      } catch (err) {
+        console.error('Erro ao gerar grelha de links:', err);
+      }
+    }
+
+    // Load affiliate summary metrics & listings
+    async function loadAffiliateDashboard() {
+      try {
+        let totalClicks = 0;
+        let totalEarned = 0;
+        let totalPending = 0;
+
+        await loadAffiliateLinkGenerator();
+
+        // 1. Load links & clicks
+        const linkQuery = query(collection(db, 'links_afiliado'), where('afiliadoId', '==', currentUser.uid));
+        const linkSnap = await getDocs(linkQuery);
+        
+        linksList.innerHTML = '';
+        if (linkSnap.size === 0) {
+          linksEmpty.classList.remove('hidden');
+        } else {
+          linksEmpty.classList.add('hidden');
+          
+          // Use Promise.all to fetch product names in parallel
+          const linkPromises = linkSnap.docs.map(async (linkDoc) => {
+            const data = linkDoc.data();
+            totalClicks += (data.cliques || 0);
+
+            let prodName = 'Produto Indisponível';
+            try {
+              const prodDoc = await getDoc(doc(db, 'produtos', data.produtoId));
+              if (prodDoc.exists()) {
+                prodName = prodDoc.data().nome;
+              }
+            } catch (e) {
+              console.error(e);
+            }
+
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-violet-50/40 transition-colors';
+            
+            const linkUrl = `${window.location.origin}/produto.html?id=${data.produtoId}&ref=${data.codigo}`;
+
+            tr.innerHTML = `
+              <td class="p-3 pl-4 font-bold text-gray-800 truncate max-w-[160px]">${prodName}</td>
+              <td class="p-3 font-semibold text-gray-500 select-all">${data.codigo}</td>
+              <td class="p-3 text-center font-extrabold text-primary text-lg">${data.cliques || 0}</td>
+              <td class="p-3 pr-4 text-right">
+                <button data-url="${linkUrl}" class="btn-copy-aff-link bg-primary hover:bg-violet-700 text-white font-bold text-[9px] uppercase px-2.5 py-1.5 rounded-lg transition-all duration-200 cursor-pointer">
+                  Copiar Link
+                </button>
+              </td>
+            `;
+            linksList.appendChild(tr);
+          });
+          
+          await Promise.all(linkPromises);
+
+          // Link copying logic
+          document.querySelectorAll('.btn-copy-aff-link').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              const url = e.currentTarget.dataset.url;
+              navigator.clipboard.writeText(url);
+
+              const originalText = e.currentTarget.textContent;
+              e.currentTarget.textContent = 'Copiado!';
+              e.currentTarget.classList.replace('bg-violet-100', 'bg-green-600');
+              e.currentTarget.classList.replace('text-primary', 'text-white');
+              e.currentTarget.classList.remove('hover:bg-primary');
+
+              setTimeout(() => {
+                e.currentTarget.textContent = originalText;
+                e.currentTarget.classList.replace('bg-green-600', 'bg-violet-100');
+                e.currentTarget.classList.replace('text-white', 'text-primary');
+                e.currentTarget.classList.add('hover:bg-primary');
+              }, 2000);
+            });
+          });
+        }
+
+        // 2. Load commissions
+        const commQuery = query(collection(db, 'comissoes'), where('afiliadoId', '==', currentUser.uid));
+        const commSnap = await getDocs(commQuery);
+        
+        commissionsList.innerHTML = '';
+        if (commSnap.size === 0) {
+          commissionsEmpty.classList.remove('hidden');
+        } else {
+          commissionsEmpty.classList.add('hidden');
+
+          const commPromises = commSnap.docs.map(async (commDoc) => {
+            const data = commDoc.data();
+            const valor = data.valor || 0;
+            const status = data.status || 'pendente';
+
+            if (status === 'disponivel' || status === 'pago') {
+              totalEarned += valor;
+            } else if (status === 'pendente') {
+              totalPending += valor;
+            }
+
+            // Resolve Product Name through Venda
+            let prodName = 'Comissão de Venda';
+            try {
+              const vendaDoc = await getDoc(doc(db, 'vendas', data.vendaId));
+              if (vendaDoc.exists()) {
+                const prodDoc = await getDoc(doc(db, 'produtos', vendaDoc.data().produtoId));
+                if (prodDoc.exists()) {
+                  prodName = prodDoc.data().nome;
+                }
+              }
+            } catch (e) {
+              console.error(e);
+            }
+
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-amber-50/40 transition-colors';
+
+            let statusBadge = '';
+            if (status === 'pago') {
+              statusBadge = `<span class="bg-violet-50 text-primary border border-violet-100 text-[9px] font-bold px-2 py-0.5 rounded-full">Pago</span>`;
+            } else if (status === 'disponivel') {
+              statusBadge = `<span class="bg-green-50 text-green-700 border border-green-100 text-[9px] font-bold px-2 py-0.5 rounded-full">Disponível</span>`;
+            } else {
+              statusBadge = `<span class="bg-amber-50 text-amber-700 border border-amber-100 text-[9px] font-bold px-2 py-0.5 rounded-full">Pendente</span>`;
+            }
+
+            tr.innerHTML = `
+              <td class="p-3 pl-4 font-bold text-gray-800 truncate max-w-[180px]">${prodName}</td>
+              <td class="p-3 font-extrabold text-gray-900">${formatPrice(valor)}</td>
+              <td class="p-3 text-center">${statusBadge}</td>
+            `;
+            commissionsList.appendChild(tr);
+          });
+
+          await Promise.all(commPromises);
+        }
+
+        // Populate metrics
+        statClicks.textContent = totalClicks;
+        statEarnings.textContent = formatPrice(totalEarned);
+        statPending.textContent = formatPrice(totalPending);
+
+      } catch (err) {
+        console.error("Erro ao preencher dados de afiliado:", err);
+      }
+    }
+  </script>
+</body>
+</html>

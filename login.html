@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar - MozShop</title>
+  <meta name="description" content="Inicie sessão na sua conta MozShop para gerir as suas comissões, vendas e produtos.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C3AED',
+            secondary: '#F59E0B',
+            background: '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAFA;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Manrope', sans-serif;
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen flex flex-col antialiased">
+
+  <!-- Header (Solid Purple Shopee-style) -->
+  <header class="bg-primary text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 group" id="nav-logo">
+        <div class="h-9 w-9 rounded-xl bg-white text-primary flex items-center justify-center font-heading font-black text-xl shadow-md group-hover:scale-105 transition-transform duration-300">
+          M
+        </div>
+        <span class="font-heading font-extrabold text-xl tracking-tight text-white">
+          Moz<span class="text-secondary">Shop</span>
+        </span>
+      </a>
+      <a href="registo.html" class="text-xs font-bold text-amber-300 hover:text-white transition-colors bg-white/10 px-3.5 py-2 rounded-xl">
+        Criar Conta
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow flex items-center justify-center px-4 py-12">
+    <div class="bg-white rounded-3xl border border-gray-200 shadow-xl max-w-md w-full p-8 sm:p-10 relative overflow-hidden">
+      <!-- Top bold gradient bar -->
+      <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-violet-700 to-amber-500"></div>
+      
+      <div class="text-center mb-8">
+        <h2 class="font-heading font-extrabold text-3xl text-gray-950 mb-2">Iniciar Sessão</h2>
+        <p class="text-sm text-gray-500">Faça login para aceder à sua conta</p>
+      </div>
+
+      <!-- Error Alert -->
+      <div id="error-alert" class="hidden flex items-start gap-2.5 bg-red-50 text-red-700 border border-red-100 rounded-2xl p-4 mb-6 text-xs font-semibold">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-red-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <span id="error-message">E-mail ou senha incorretos.</span>
+      </div>
+
+      <!-- Form -->
+      <form id="login-form" class="space-y-5">
+        <!-- Email -->
+        <div>
+          <label for="log-email" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">E-mail</label>
+          <input type="email" id="log-email" required class="w-full bg-gray-50/50 border border-gray-200 focus:border-primary focus:bg-white rounded-2xl px-4 py-3 text-sm font-medium outline-none transition-all duration-200" placeholder="Ex: joao@gmail.com">
+        </div>
+
+        <!-- Senha -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="log-password" class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Senha</label>
+            <a href="#" class="text-[10px] font-bold text-primary hover:underline uppercase tracking-wider">Esqueceu a senha?</a>
+          </div>
+          <input type="password" id="log-password" required class="w-full bg-gray-50/50 border border-gray-200 focus:border-primary focus:bg-white rounded-2xl px-4 py-3 text-sm font-medium outline-none transition-all duration-200" placeholder="Insira a sua senha">
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="btn-submit-login" class="w-full bg-primary text-white font-heading font-extrabold text-sm tracking-wider uppercase py-4 rounded-2xl shadow-lg shadow-violet-300 hover:bg-violet-700 hover:shadow-xl transition-all duration-300 cursor-pointer flex items-center justify-center">
+          Entrar
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Firebase Script Integration -->
+  <script type="module">
+    import { auth } from './src/firebase.js';
+    import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const loginForm = document.getElementById('login-form');
+    const submitBtn = document.getElementById('btn-submit-login');
+    const errorAlert = document.getElementById('error-alert');
+    const errorMsg = document.getElementById('error-message');
+
+    // Get the redirect destination from URL query params
+    const urlParams = new URLSearchParams(window.location.search);
+    const redirectUrl = urlParams.get('redirect') ? decodeURIComponent(urlParams.get('redirect')) : 'index.html';
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('log-email').value.trim();
+      const password = document.getElementById('log-password').value;
+
+      // Reset loading state and alerts
+      errorAlert.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'A processar...';
+
+      try {
+        // Authenticate User
+        await signInWithEmailAndPassword(auth, email, password);
+
+        // Redirect back to source page
+        window.location.href = redirectUrl;
+      } catch (error) {
+        console.error("Erro no login:", error);
+        errorAlert.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Entrar';
+
+        // Localized error messages
+        if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
+          errorMsg.textContent = 'E-mail ou senha incorretos. Por favor, verifique e tente novamente.';
+        } else if (error.code === 'auth/invalid-email') {
+          errorMsg.textContent = 'O formato do e-mail inserido não é válido.';
+        } else {
+          errorMsg.textContent = 'Erro ao entrar na conta: ' + error.message;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

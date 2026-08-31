@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - MozShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C3AED',
+            secondary: '#F59E0B'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #FAFAFA; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', sans-serif; }
+    .drawer-open { overflow: hidden; }
+    .step-badge {
+      @apply flex h-10 w-10 items-center justify-center rounded-full font-heading font-bold text-sm transition-all;
+    }
+    .step-badge.active {
+      @apply bg-primary text-white;
+    }
+    .step-badge.completed {
+      @apply bg-green-500 text-white;
+    }
+    .step-badge.inactive {
+      @apply bg-gray-200 text-gray-400;
+    }
+    .section-content {
+      @apply hidden;
+    }
+    .section-content.active {
+      @apply block;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-gray-900">
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-primary text-white shadow-sm">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2">
+        <button id="menu-toggle-button" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white" title="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-white font-heading text-lg font-black text-primary">M</div>
+          <div class="leading-none">
+            <p class="font-heading text-sm font-black">MozShop</p>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-violet-100">Checkout</p>
+          </div>
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="favoritos.html" class="rounded-xl border border-white/20 bg-white/10 p-2 text-white" title="Favoritos">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L9 7.06l-1.318-1.318a4.5 4.5 0 116.364 6.364l-6.364 6.364-6.364-6.364a4.5 4.5 0 010-6.364z" /></svg>
+        </a>
+        <a href="carrinho.html" class="rounded-xl border border-white/20 bg-white/10 p-2 text-white" title="Carrinho">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg>
+        </a>
+        <a href="conta.html" class="rounded-xl bg-secondary px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-white">Conta</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="page-loader" class="fixed inset-0 z-[60] flex items-center justify-center bg-white/95 backdrop-blur-sm">
+    <div class="text-center">
+      <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      <div class="mb-2 flex items-center justify-center gap-2">
+        <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-primary font-heading text-lg font-black text-white shadow-md">M</div>
+        <span class="font-heading text-lg font-extrabold text-gray-900">Moz<span class="text-primary">Shop</span></span>
+      </div>
+      <p class="text-sm font-semibold text-gray-500">A preparar o checkout...</p>
+    </div>
+  </div>
+
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-[60] hidden bg-black/50 backdrop-blur-sm"></div>
+  <aside id="mobile-drawer" class="fixed left-0 top-0 z-[70] flex h-full w-[84%] max-w-[320px] -translate-x-full flex-col border-r border-gray-200 bg-white shadow-2xl transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-gray-100 px-4 py-4">
+      <div>
+        <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-gray-400">MozShop</p>
+        <h3 class="font-heading text-base font-black text-gray-900">Menu</h3>
+      </div>
+      <button id="close-mobile-drawer" type="button" class="rounded-full bg-gray-100 p-2 text-gray-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-3 py-3">
+      <div class="space-y-1">
+        <a href="index.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>🏠</span> Início</a>
+        <a href="categorias.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>🗂️</span> Categorias</a>
+        <a href="carrinho.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>🛒</span> Carrinho</a>
+        <a href="favoritos.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>❤️</span> Favoritos</a>
+        <a href="conta.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>👤</span> Conta</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="page-content" class="hidden mx-auto max-w-4xl flex-col gap-6 px-4 py-6 sm:px-6">
+    <!-- Progress Indicator -->
+    <div class="rounded-[24px] border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
+      <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-gray-400 mb-4">Progresso</p>
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex flex-col items-center gap-2 flex-1">
+          <div id="step-1-badge" class="step-badge active">1</div>
+          <span class="text-[10px] font-semibold text-center text-gray-700">Rever Pedido</span>
+        </div>
+        <div class="flex-1 h-1 bg-gray-200"></div>
+        <div class="flex flex-col items-center gap-2 flex-1">
+          <div id="step-2-badge" class="step-badge inactive">2</div>
+          <span class="text-[10px] font-semibold text-center text-gray-700">Morada</span>
+        </div>
+        <div class="flex-1 h-1 bg-gray-200"></div>
+        <div class="flex flex-col items-center gap-2 flex-1">
+          <div id="step-3-badge" class="step-badge inactive">3</div>
+          <span class="text-[10px] font-semibold text-center text-gray-700">Confirmar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: Review Order -->
+    <section id="section-1" class="section-content active rounded-[24px] border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-primary">Passo 1</p>
+          <h2 class="font-heading text-xl font-black text-gray-900">Rever Pedido</h2>
+        </div>
+      </div>
+      
+      <div id="review-items" class="space-y-3 mb-6"></div>
+
+      <div class="rounded-[24px] border border-dashed border-gray-200 bg-gray-50 p-4">
+        <div class="flex items-center justify-between mb-3 text-sm">
+          <span class="text-gray-600">Subtotal</span>
+          <span id="review-subtotal" class="font-bold text-gray-900">0 MZN</span>
+        </div>
+        <div class="flex items-center justify-between border-t border-gray-200 pt-3 text-base font-bold">
+          <span class="text-gray-900">Total a Pagar</span>
+          <span id="review-total" class="text-primary">0 MZN</span>
+        </div>
+      </div>
+
+      <button id="btn-next-step-1" class="w-full mt-6 rounded-2xl bg-secondary px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-amber-600 transition-colors">
+        Prosseguir para Morada
+      </button>
+    </section>
+
+    <!-- SECTION 2: Delivery Address -->
+    <section id="section-2" class="section-content rounded-[24px] border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-primary">Passo 2</p>
+          <h2 class="font-heading text-xl font-black text-gray-900">Morada de Entrega</h2>
+        </div>
+      </div>
+
+      <form id="address-form" class="space-y-4 mb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="provincia" class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Província *</label>
+            <select id="provincia" required class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm font-medium outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all">
+              <option value="">Seleciona a Província</option>
+              <option value="Maputo Cidade">Maputo Cidade</option>
+              <option value="Maputo Província">Maputo Província</option>
+              <option value="Gaza">Gaza</option>
+              <option value="Inhambane">Inhambane</option>
+              <option value="Sofala">Sofala</option>
+              <option value="Manica">Manica</option>
+              <option value="Tete">Tete</option>
+              <option value="Zambézia">Zambézia</option>
+              <option value="Nampula">Nampula</option>
+              <option value="Cabo Delgado">Cabo Delgado</option>
+              <option value="Niassa">Niassa</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="cidade" class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Cidade/Distrito *</label>
+            <input type="text" id="cidade" required placeholder="Ex: Maputo, Inhambane" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm font-medium outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all">
+          </div>
+        </div>
+
+        <div>
+          <label for="endereco" class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Endereço ou Ponto de Referência *</label>
+          <textarea id="endereco" required rows="2" placeholder="Ex: Av. Mao Tse Tung, 1500. Próximo ao Centro Comercial" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm font-medium outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"></textarea>
+          <p class="text-[10px] text-gray-500 mt-1">Importante: em Moçambique, pontos de referência ajudam muito!</p>
+        </div>
+
+        <div>
+          <label for="telefone" class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Telefone de Contacto *</label>
+          <input type="tel" id="telefone" required placeholder="Ex: 84 123 4567 ou +258 84 123 4567" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm font-medium outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all">
+        </div>
+
+        <div>
+          <label for="notas" class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Notas Adicionais (Opcional)</label>
+          <textarea id="notas" rows="2" placeholder="Ex: Entregas entre 14h-17h, deixar com vizinho se não estiver em casa" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm font-medium outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"></textarea>
+        </div>
+      </form>
+
+      <div class="flex gap-3">
+        <button id="btn-back-step-2" class="flex-1 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-50 transition-colors">
+          Voltar
+        </button>
+        <button id="btn-next-step-2" class="flex-1 rounded-2xl bg-secondary px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-amber-600 transition-colors">
+          Confirmar Morada
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Confirm Order -->
+    <section id="section-3" class="section-content rounded-[24px] border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-primary">Passo 3</p>
+          <h2 class="font-heading text-xl font-black text-gray-900">Confirmar Pedido</h2>
+        </div>
+      </div>
+
+      <div id="confirm-summary" class="space-y-4 mb-6 p-4 rounded-xl bg-gray-50 border border-gray-200">
+        <div>
+          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Resumo da Entrega</p>
+          <div class="space-y-1 text-sm text-gray-700">
+            <p><strong>Província:</strong> <span id="confirm-provincia">-</span></p>
+            <p><strong>Cidade:</strong> <span id="confirm-cidade">-</span></p>
+            <p><strong>Endereço:</strong> <span id="confirm-endereco">-</span></p>
+            <p><strong>Telefone:</strong> <span id="confirm-telefone">-</span></p>
+            <p id="confirm-notas-row" class="hidden"><strong>Notas:</strong> <span id="confirm-notas">-</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="confirm-items" class="space-y-3 mb-6"></div>
+
+      <div class="rounded-[24px] border border-dashed border-gray-200 bg-gray-50 p-4">
+        <div class="flex items-center justify-between text-sm mb-3">
+          <span class="text-gray-600">Subtotal</span>
+          <span id="confirm-subtotal" class="font-bold text-gray-900">0 MZN</span>
+        </div>
+        <div class="flex items-center justify-between border-t border-gray-200 pt-3 text-base font-bold">
+          <span class="text-gray-900">Total a Pagar</span>
+          <span id="confirm-total" class="text-primary">0 MZN</span>
+        </div>
+      </div>
+
+      <div id="error-message" class="hidden mt-4 rounded-xl bg-red-50 border border-red-200 p-3">
+        <p id="error-text" class="text-sm text-red-700 font-semibold"></p>
+      </div>
+
+      <div id="success-message" class="hidden mt-4 rounded-xl bg-green-50 border border-green-200 p-3">
+        <p class="text-sm text-green-700 font-semibold">✅ Pedido registado com sucesso!</p>
+        <p class="text-xs text-green-600 mt-2">Assim que o pagamento for confirmado, o vendedor será notificado.</p>
+      </div>
+
+      <div class="flex gap-3 mt-6">
+        <button id="btn-back-step-3" class="flex-1 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-50 transition-colors">
+          Voltar
+        </button>
+        <button id="btn-confirm-order" class="flex-1 rounded-2xl bg-secondary px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-amber-600 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Confirmar Pedido
+        </button>
+      </div>
+    </section>
+
+    <!-- Confirmation Page (after successful order) -->
+    <section id="section-4" class="section-content text-center py-12">
+      <div class="mx-auto max-w-md">
+        <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-4xl mx-auto">✅</div>
+        <h2 class="font-heading text-2xl font-black text-gray-900 mb-2">Pedido Registado!</h2>
+        <p class="text-gray-600 text-sm mb-6">O seu pedido foi criado com sucesso. Assim que o pagamento for confirmado, o vendedor será notificado e iniciará o processamento da sua encomenda.</p>
+        
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 text-left">
+          <p class="text-[10px] font-bold text-blue-600 uppercase tracking-wider mb-2">Próximo Passo</p>
+          <p class="text-sm text-blue-700">A integração de pagamento estará disponível em breve. Por enquanto, o seu pedido foi registado com status <strong>"pendente"</strong>.</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <a href="index.html" class="rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-violet-700 transition-colors inline-block">
+            Voltar ao Início
+          </a>
+          <a href="conta.html" class="rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-50 transition-colors inline-block">
+            Ver Meus Pedidos
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur md:hidden" style="padding-bottom: env(safe-area-inset-bottom);">
+    <div class="mx-auto flex max-w-[1400px] items-center justify-between px-3 py-2">
+      <a href="index.html" data-nav-target="home" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1v-9.5z" /></svg>
+        <span>Início</span>
+      </a>
+      <a href="categorias.html" data-nav-target="categories" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <span>Categorias</span>
+      </a>
+      <a href="carrinho.html" data-nav-target="cart" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg>
+        <span>Carrinho</span>
+      </a>
+      <a href="favoritos.html" data-nav-target="favorites" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L9 7.06l-1.318-1.318a4.5 4.5 0 116.364 6.364l-6.364 6.364-6.364-6.364a4.5 4.5 0 010-6.364z" /></svg>
+        <span>Favoritos</span>
+      </a>
+      <a href="conta.html" data-nav-target="account" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.121A3 3 0 016.5 16h11a3 3 0 011.379.121M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 8a6 6 0 10-12 0" /></svg>
+        <span>Conta</span>
+      </a>
+    </div>
+  </nav>
+
+  <script type="module">
+    import { readCart, saveCart } from './src/cart-favorites.js';
+    import { initProtectedPage } from './src/protected-loader.js';
+    import { auth, db } from './src/firebase.js';
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { doc, getDoc, collection, addDoc, serverTimestamp, where, query, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const { hideLoader } = initProtectedPage({ loaderId: 'page-loader', contentId: 'page-content' });
+
+    // Elements
+    const menuToggleButton = document.getElementById('menu-toggle-button');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+    const closeMobileDrawerButton = document.getElementById('close-mobile-drawer');
+
+    const sections = {
+      1: document.getElementById('section-1'),
+      2: document.getElementById('section-2'),
+      3: document.getElementById('section-3'),
+      4: document.getElementById('section-4')
+    };
+
+    const stepBadges = {
+      1: document.getElementById('step-1-badge'),
+      2: document.getElementById('step-2-badge'),
+      3: document.getElementById('step-3-badge')
+    };
+
+    let currentStep = 1;
+    let currentUser = null;
+    let cart = readCart();
+    let addressData = {};
+
+    function formatPrice(value) {
+      return `${Number(value || 0).toLocaleString('pt-MZ')} MZN`;
+    }
+
+    function openMobileDrawer() {
+      mobileDrawer.classList.remove('-translate-x-full');
+      mobileDrawerOverlay.classList.remove('hidden');
+      document.body.classList.add('drawer-open');
+    }
+
+    function closeMobileDrawer() {
+      mobileDrawer.classList.add('-translate-x-full');
+      mobileDrawerOverlay.classList.add('hidden');
+      document.body.classList.remove('drawer-open');
+    }
+
+    function goToStep(step) {
+      // Hide all sections
+      Object.values(sections).forEach(s => s.classList.remove('active'));
+      
+      // Show target section
+      if (sections[step]) {
+        sections[step].classList.add('active');
+      }
+
+      // Update step badges
+      for (let i = 1; i <= 3; i++) {
+        stepBadges[i].classList.remove('active', 'completed', 'inactive');
+        if (i < step) {
+          stepBadges[i].classList.add('completed');
+        } else if (i === step) {
+          stepBadges[i].classList.add('active');
+        } else {
+          stepBadges[i].classList.add('inactive');
+        }
+      }
+
+      currentStep = step;
+      window.scrollTo(0, 0);
+    }
+
+    function renderReviewItems() {
+      const reviewItemsEl = document.getElementById('review-items');
+      const subtotalEl = document.getElementById('review-subtotal');
+      const totalEl = document.getElementById('review-total');
+      const btnNextStep1 = document.getElementById('btn-next-step-1');
+
+      const validItems = cart.filter(item => item && item.product);
+      
+      if (validItems.length === 0) {
+        reviewItemsEl.innerHTML = '<div class="text-center py-6"><p class="text-sm text-gray-500 mb-3">O seu carrinho está vazio.</p><a href="carrinho.html" class="inline-flex rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-white">Voltar ao carrinho</a></div>';
+        subtotalEl.textContent = '0 MZN';
+        totalEl.textContent = '0 MZN';
+        if (btnNextStep1) {
+          btnNextStep1.disabled = true;
+          btnNextStep1.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+        return;
+      }
+
+      if (btnNextStep1) {
+        btnNextStep1.disabled = false;
+        btnNextStep1.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      const subtotal = validItems.reduce((total, item) => total + Number(item.product?.preco || 0) * item.quantity, 0);
+
+      reviewItemsEl.innerHTML = validItems.map(item => `
+        <div class="flex gap-3 rounded-[24px] border border-gray-200 bg-gray-50 p-3 sm:flex-row sm:items-start">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-50 text-2xl flex-shrink-0 overflow-hidden">
+            ${item.product?.fotos && item.product.fotos.length > 0 ? `<img src="${item.product.fotos[0]}" alt="${item.product?.nome || 'Produto'}" class="h-full w-full object-cover">` : '📦'}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-heading text-sm font-black text-gray-900 break-words">${item.product?.nome || 'Produto'}</p>
+            <p class="mt-1 text-xs sm:text-sm font-semibold text-primary">${formatPrice(item.product?.preco || 0)} × ${item.quantity}</p>
+            <p class="mt-2 text-sm font-bold text-gray-900">Subtotal: ${formatPrice(Number(item.product?.preco || 0) * item.quantity)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      subtotalEl.textContent = formatPrice(subtotal);
+      totalEl.textContent = formatPrice(subtotal);
+    }
+
+    function renderConfirmItems() {
+      const confirmItemsEl = document.getElementById('confirm-items');
+      const subtotalEl = document.getElementById('confirm-subtotal');
+      const totalEl = document.getElementById('confirm-total');
+
+      const validItems = cart.filter(item => item && item.product);
+      const subtotal = validItems.reduce((total, item) => total + Number(item.product?.preco || 0) * item.quantity, 0);
+
+      confirmItemsEl.innerHTML = validItems.map(item => `
+        <div class="flex gap-3 rounded-[24px] border border-gray-200 bg-gray-50 p-3 sm:flex-row sm:items-start">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-50 text-2xl flex-shrink-0 overflow-hidden">
+            ${item.product?.fotos && item.product.fotos.length > 0 ? `<img src="${item.product.fotos[0]}" alt="${item.product?.nome || 'Produto'}" class="h-full w-full object-cover">` : '📦'}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-heading text-sm font-black text-gray-900 break-words">${item.product?.nome || 'Produto'}</p>
+            <p class="mt-1 text-xs sm:text-sm font-semibold text-primary">${formatPrice(item.product?.preco || 0)}</p>
+            <p class="mt-2 text-sm font-bold text-gray-900">Qtd: ${item.quantity} × ${formatPrice(Number(item.product?.preco || 0))} = ${formatPrice(Number(item.product?.preco || 0) * item.quantity)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      subtotalEl.textContent = formatPrice(subtotal);
+      totalEl.textContent = formatPrice(subtotal);
+    }
+
+    // Event listeners
+    menuToggleButton?.addEventListener('click', openMobileDrawer);
+    closeMobileDrawerButton?.addEventListener('click', closeMobileDrawer);
+    mobileDrawerOverlay?.addEventListener('click', closeMobileDrawer);
+    document.querySelectorAll('.drawer-link').forEach(link => link.addEventListener('click', closeMobileDrawer));
+
+    // Step navigation
+    document.getElementById('btn-next-step-1')?.addEventListener('click', () => {
+      goToStep(2);
+    });
+
+    document.getElementById('btn-back-step-2')?.addEventListener('click', () => {
+      goToStep(1);
+    });
+
+    document.getElementById('btn-next-step-2')?.addEventListener('click', async () => {
+      const form = document.getElementById('address-form');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      addressData = {
+        provincia: document.getElementById('provincia').value,
+        cidade: document.getElementById('cidade').value,
+        endereco: document.getElementById('endereco').value,
+        telefone: document.getElementById('telefone').value,
+        notas: document.getElementById('notas').value
+      };
+
+      // Display in confirm section
+      document.getElementById('confirm-provincia').textContent = addressData.provincia;
+      document.getElementById('confirm-cidade').textContent = addressData.cidade;
+      document.getElementById('confirm-endereco').textContent = addressData.endereco;
+      document.getElementById('confirm-telefone').textContent = addressData.telefone;
+      if (addressData.notas) {
+        document.getElementById('confirm-notas').textContent = addressData.notas;
+        document.getElementById('confirm-notas-row').classList.remove('hidden');
+      }
+
+      renderConfirmItems();
+      goToStep(3);
+    });
+
+    document.getElementById('btn-back-step-3')?.addEventListener('click', () => {
+      goToStep(2);
+    });
+
+    document.getElementById('btn-confirm-order')?.addEventListener('click', async () => {
+      const btn = document.getElementById('btn-confirm-order');
+      const errorEl = document.getElementById('error-message');
+      const errorText = document.getElementById('error-text');
+
+      try {
+        btn.disabled = true;
+        errorEl.classList.add('hidden');
+
+        if (!currentUser) {
+          throw new Error('Utilizador não autenticado');
+        }
+
+        const validItems = cart.filter(item => item && item.product);
+        if (validItems.length === 0) {
+          throw new Error('Carrinho vazio');
+        }
+
+        // Get affiliate code from sessionStorage if exists
+        const affiliateCode = sessionStorage.getItem('mozshop_ref_code');
+
+        // Group items by store (lojaId)
+        const itemsByStore = {};
+        validItems.forEach(item => {
+          const lojaId = item.product?.lojaId || 'unknown';
+          if (!itemsByStore[lojaId]) {
+            itemsByStore[lojaId] = [];
+          }
+          itemsByStore[lojaId].push(item);
+        });
+
+        // Create sales for each store
+        for (const [lojaId, items] of Object.entries(itemsByStore)) {
+          for (const item of items) {
+            const valorTotal = Number(item.product?.preco || 0) * item.quantity;
+            const comissaoAfiliadoPercent = Number(item.product?.comissaoAfiliado || 0);
+
+            let afiliadoId = null;
+            let linkAfiliadoId = null;
+
+            // If there's an affiliate code, try to find the affiliate
+            if (affiliateCode) {
+              try {
+                const linksRef = collection(db, 'links_afiliado');
+                let q = query(linksRef, where('codigo', '==', affiliateCode), where('produtoId', '==', item.product?.id));
+                let snapshot = await getDocs(q);
+                if (snapshot.empty) {
+                  q = query(linksRef, where('codigo', '==', affiliateCode));
+                  snapshot = await getDocs(q);
+                }
+                if (!snapshot.empty) {
+                  const linkDoc = snapshot.docs[0];
+                  linkAfiliadoId = linkDoc.id;
+                  afiliadoId = linkDoc.data().afiliadoId || null;
+                }
+              } catch (e) {
+                console.warn('Erro ao buscar link de afiliado:', e);
+              }
+            }
+
+            const comissaoAfiliado = (afiliadoId && comissaoAfiliadoPercent > 0) ? Math.round((valorTotal * comissaoAfiliadoPercent) / 100) : 0;
+            const taxaPlataforma = Math.round(valorTotal * 0.05); // 5% platform fee
+            const valorVendedor = valorTotal - comissaoAfiliado - taxaPlataforma;
+
+            const vendaData = {
+              produtoId: item.product?.id || '',
+              lojaId: lojaId,
+              compradorId: currentUser.uid,
+              afiliadoId: afiliadoId || null,
+              linkAfiliadoId: linkAfiliadoId || null,
+              valorTotal: valorTotal,
+              comissaoAfiliado: comissaoAfiliado,
+              taxaPlataforma: taxaPlataforma,
+              valorVendedor: valorVendedor,
+              status: 'pendente',
+              localizacaoEntrega: {
+                provincia: addressData.provincia,
+                cidade: addressData.cidade,
+                endereco: addressData.endereco
+              },
+              telefoneContacto: addressData.telefone,
+              notas: addressData.notas || '',
+              referenciaPaySuite: '',
+              criadoEm: serverTimestamp()
+            };
+
+            const vendaRef = await addDoc(collection(db, 'vendas'), vendaData);
+            salesCreated.push({ id: vendaRef.id, ...vendaData });
+
+            // Create commission if there's an affiliate
+            if (afiliadoId && comissaoAfiliado > 0) {
+              const comissaoData = {
+                afiliadoId: afiliadoId,
+                vendaId: vendaRef.id,
+                valor: comissaoAfiliado,
+                status: 'pendente',
+                pagoEm: null,
+                criadoEm: serverTimestamp()
+              };
+              await addDoc(collection(db, 'comissoes'), comissaoData);
+            }
+          }
+        }
+
+        // Clear cart
+        saveCart([]);
+
+        // Show success message and go to confirmation page
+        goToStep(4);
+
+      } catch (error) {
+        console.error('Erro ao confirmar pedido:', error);
+        errorText.textContent = error.message || 'Erro ao processar o pedido. Tente novamente.';
+        errorEl.classList.remove('hidden');
+        btn.disabled = false;
+      }
+    });
+
+    // Initialize with auth check
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        // Redirect to login with return URL
+        window.location.href = 'login.html?redirect=checkout.html';
+        return;
+      }
+
+      currentUser = user;
+
+      // Load user data and pre-fill phone if exists
+      try {
+        const userDoc = await getDoc(doc(db, 'utilizadores', user.uid));
+        if (userDoc.exists()) {
+          const userData = userDoc.data();
+          const telefone = userData.telefone;
+          if (telefone) {
+            document.getElementById('telefone').value = telefone;
+          }
+        }
+      } catch (error) {
+        console.warn('Erro ao carregar dados do utilizador:', error);
+      }
+
+      // Render initial content
+      renderReviewItems();
+      hideLoader();
+    });
+  </script>
+</body>
+</html>

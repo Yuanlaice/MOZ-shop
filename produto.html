@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Produto - MozShop</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C3AED',
+            secondary: '#F59E0B',
+            background: '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAFA;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Manrope', sans-serif;
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen flex flex-col antialiased">
+
+  <!-- Header (Solid Purple Shopee-style) -->
+  <header class="bg-primary text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 group flex-shrink-0" id="nav-logo">
+        <div class="h-9 w-9 rounded-xl bg-white text-primary flex items-center justify-center font-heading font-black text-xl shadow-md group-hover:scale-105 transition-transform duration-300">
+          M
+        </div>
+        <span class="font-heading font-extrabold text-xl tracking-tight text-white">
+          Moz<span class="text-secondary">Shop</span>
+        </span>
+      </a>
+
+      <!-- Search / Catalogue Link -->
+      <div class="flex-grow max-w-xl mx-2">
+        <form action="index.html" method="GET" class="relative flex items-center">
+          <input type="text" name="search" placeholder="Pesquisar no MozShop..." class="w-full bg-white text-gray-800 placeholder-gray-400 font-medium text-xs sm:text-sm pl-4 pr-10 py-2 rounded-xl border-none outline-none shadow-inner focus:ring-2 focus:ring-amber-400">
+          <button type="submit" class="absolute right-1 bg-secondary text-white p-1.5 rounded-lg hover:bg-amber-600 transition-colors cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <a href="index.html" class="text-xs font-bold text-violet-100 hover:text-white transition-colors hidden sm:inline-block">
+          Catálogo
+        </a>
+        <div class="relative" id="user-menu-container">
+          <a href="login.html" id="btn-login-header" class="inline-flex items-center gap-1.5 bg-secondary text-white font-extrabold text-xs tracking-wider uppercase px-3.5 py-2 rounded-xl shadow-md hover:bg-amber-600 transition-all duration-300">
+            Entrar / Registar
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Loader -->
+  <div id="product-loader" class="flex-grow flex items-center justify-center py-20">
+    <div class="text-center animate-pulse">
+      <div class="h-10 w-10 bg-primary/20 rounded-full border-4 border-primary border-t-transparent animate-spin mx-auto mb-4"></div>
+      <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Carregando produto...</p>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main id="product-container" class="hidden max-w-5xl mx-auto px-2 sm:px-4 lg:px-8 py-6 flex-grow w-full space-y-4">
+    
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center text-xs text-gray-400 font-bold uppercase tracking-wider gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-200 shadow-xs">
+      <a href="index.html" class="hover:text-primary transition-colors">Catálogo</a>
+      <span>/</span>
+      <span id="breadcrumb-category" class="text-primary font-bold">-</span>
+    </nav>
+
+    <!-- Product Details Layout (Shopee Style) -->
+    <div class="bg-white border border-gray-200 rounded-2xl p-4 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      
+      <!-- Product Image Container -->
+      <div class="w-full flex flex-col items-center justify-center bg-gray-50 rounded-2xl overflow-hidden aspect-square border border-gray-200 relative group">
+        <img id="product-img" src="" alt="" class="hidden w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+        
+        <!-- Soft Gradient Placeholder for Missing Photo -->
+        <div id="product-img-placeholder" class="hidden flex flex-col items-center justify-center w-full h-full bg-gradient-to-br from-violet-100 via-amber-50 to-purple-100 text-primary/70">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-primary/80">Sem Fotografia</span>
+        </div>
+      </div>
+
+      <!-- Product Info & Actions -->
+      <div class="flex flex-col justify-between gap-4">
+        
+        <div class="space-y-3">
+          <!-- Store Card Badge (Shopee Style) -->
+          <a id="product-store-link" href="#" class="flex items-center gap-2.5 bg-violet-50/80 border border-violet-100 rounded-xl p-2.5 w-fit hover:bg-violet-100/80 transition-colors group">
+            <div id="product-store-logo" class="h-8 w-8 rounded-full bg-primary text-white flex items-center justify-center font-black text-xs shadow-xs overflow-hidden">
+              🏪
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider group-hover:text-primary transition-colors">Vendido por</div>
+              <div class="text-xs font-extrabold text-primary" id="product-store-name">-</div>
+            </div>
+          </a>
+
+          <!-- Product Title -->
+          <h1 id="product-title" class="font-heading font-extrabold text-2xl sm:text-3xl text-gray-900 leading-tight">-</h1>
+          
+          <!-- Huge Price Banner Box (Shopee Style) -->
+          <div class="bg-gradient-to-r from-violet-50 to-amber-50 border border-violet-100 rounded-2xl p-4 flex items-center justify-between shadow-inner">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 block mb-0.5">Preço Promocional</span>
+              <div id="product-price" class="text-3xl sm:text-4xl font-black text-primary leading-none">-</div>
+            </div>
+            <div class="text-right">
+              <span class="bg-secondary text-white font-extrabold text-[10px] px-2.5 py-1 rounded-md uppercase tracking-wider shadow-xs">
+                Entrega Rápida
+              </span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-violet-100 bg-violet-50/70 p-3 space-y-2 text-xs">
+            <div class="flex items-center gap-2 text-gray-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Localização: <strong id="product-location" class="text-gray-900 font-extrabold">-</strong></span>
+            </div>
+            <div class="flex items-start gap-2 text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <div>
+                <span class="font-bold text-gray-700">Entrega em: </span>
+                <span id="product-delivery-zones" class="text-gray-900 font-semibold">-</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Description -->
+          <div class="pt-2 border-t border-gray-100">
+            <h3 class="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider mb-1.5">Descrição do Produto</h3>
+            <p id="product-desc" class="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium bg-gray-50 p-3 rounded-xl border border-gray-100">-</p>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <!-- Buy Now Button -->
+          <button id="btn-buy-now" class="w-full bg-secondary text-white font-heading font-extrabold text-sm tracking-wider uppercase py-3.5 rounded-xl hover:bg-amber-600 shadow-md shadow-amber-200 transition-all cursor-pointer flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            Comprar Agora
+          </button>
+
+          <!-- Affiliate Promotion Box -->
+          <div id="affiliate-box" class="hidden bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 text-xs space-y-3">
+            <div class="flex items-start gap-2">
+              <div class="p-1.5 bg-amber-100 text-amber-800 rounded-lg flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 10.742L19.86 3.58m0 0A2.25 2.25 0 1121 5.25v6.525m-2.25-8.25L10.74 15.6m0 0a2.25 2.25 0 10-2.25-2.25m2.25 2.25L4.57 20.36M15 18a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-heading font-extrabold text-amber-900 text-xs">Programa de Afiliados</h4>
+                <p class="text-amber-800 font-medium text-[11px]">Ganha <strong id="affiliate-commission-calc" class="font-extrabold text-amber-950">0 MZN</strong> por cada venda gerada pelo teu link.</p>
+              </div>
+            </div>
+
+            <div id="affiliate-action-area">
+              <button id="btn-create-link" class="w-full bg-primary text-white font-heading font-extrabold text-xs tracking-wider uppercase py-2.5 rounded-lg hover:bg-violet-700 shadow-sm transition-all cursor-pointer">
+                Tornar-me Afiliado deste Produto
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Firebase Script Integration -->
+  <script type="module">
+    import { auth, db } from './src/firebase.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { doc, getDoc, getDocs, collection, query, where, addDoc, updateDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { addToCart } from './src/cart-favorites.js';
+
+    const productLoader = document.getElementById('product-loader');
+    const productContainer = document.getElementById('product-container');
+    const breadcrumbCategory = document.getElementById('breadcrumb-category');
+    
+    const productImg = document.getElementById('product-img');
+    const productImgPlaceholder = document.getElementById('product-img-placeholder');
+    const productStoreName = document.getElementById('product-store-name');
+    const productTitle = document.getElementById('product-title');
+    const productPrice = document.getElementById('product-price');
+    const productDesc = document.getElementById('product-desc');
+    const btnBuyNow = document.getElementById('btn-buy-now');
+
+    const affiliateBox = document.getElementById('affiliate-box');
+    const affiliateCommissionCalc = document.getElementById('affiliate-commission-calc');
+    const affiliateActionArea = document.getElementById('affiliate-action-area');
+    
+    let currentProduct = null;
+    let productId = null;
+    let currentUser = null;
+    let currentUserRoles = [];
+
+    // Decimal formatter
+    function formatPrice(price) {
+      return new Intl.NumberFormat('pt-MZ', { style: 'decimal', minimumFractionDigits: 0 }).format(price) + ' MZN';
+    }
+
+    // Generate random code for link
+    function generateRefCode() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    // Read URL params
+    const urlParams = new URLSearchParams(window.location.search);
+    productId = urlParams.get('id');
+    const refCode = urlParams.get('ref');
+
+    // Track click if ref parameter exists
+    if (refCode && productId) {
+      (async () => {
+        try {
+          const q = query(
+            collection(db, 'links_afiliado'),
+            where('codigo', '==', refCode)
+          );
+          const snap = await getDocs(q);
+          if (snap.size > 0) {
+            const linkDoc = snap.docs[0];
+            await updateDoc(doc(db, 'links_afiliado', linkDoc.id), {
+              cliques: increment(1)
+            });
+            // Store code locally for checkout attribution
+            sessionStorage.setItem('mozshop_ref_code', refCode);
+            console.log("Clique de afiliado rastreado!");
+          }
+        } catch (err) {
+          console.error("Erro ao rastrear clique:", err);
+        }
+      })();
+    }
+
+    const userMenuContainer = document.getElementById('user-menu-container');
+
+    // Renders the authenticated user menu in the header — used immediately and on Firestore update
+    function renderAuthHeader(name, dropdownItems) {
+      userMenuContainer.innerHTML = `
+        <div class="relative group">
+          <button class="inline-flex items-center gap-1.5 bg-transparent hover:bg-white/10 text-white font-semibold text-xs py-1.5 px-2.5 rounded-xl transition-all duration-200 cursor-pointer outline-none">
+            <div class="h-7 w-7 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-xs shadow-sm">
+              ${name.charAt(0).toUpperCase()}
+            </div>
+            <span class="hidden sm:inline font-bold text-xs">Olá, ${name.split(' ')[0]}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <!-- Dropdown Menu -->
+          <div class="absolute right-0 mt-1 w-48 bg-white border border-gray-200 rounded-2xl shadow-xl py-1.5 hidden group-hover:block z-50">
+            ${dropdownItems}
+          </div>
+        </div>
+      `;
+      const logoutBtn = document.getElementById('btn-logout-header');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          const { signOut } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js");
+          await signOut(auth);
+          window.location.reload();
+        });
+      }
+    }
+
+    // Manage Auth state for header dropdown
+    onAuthStateChanged(auth, async (user) => {
+      console.log('[MozShop] onAuthStateChanged fired (produto.html). User:', user ? user.email : null);
+      currentUser = user;
+      
+      if (user) {
+        // 1. Immediately show authenticated state using email as fallback
+        const fallbackName = user.displayName || user.email || 'Utilizador';
+        const baseDropdown = `
+          <a href="conta.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-violet-50 font-medium transition-colors">Minha Conta</a>
+          <button id="btn-logout-header" class="w-full text-left block px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 font-semibold transition-colors border-t border-gray-100 cursor-pointer">Sair</button>
+        `;
+        renderAuthHeader(fallbackName, baseDropdown);
+
+        // 2. Enrich with Firestore data
+        try {
+          const userDoc = await getDoc(doc(db, 'utilizadores', user.uid));
+          let name = fallbackName;
+          let roles = [];
+          let isAdmin = false;
+          
+          if (userDoc.exists()) {
+            const data = userDoc.data();
+            name = data.nome || name;
+            roles = data.papeis || [];
+            isAdmin = data.isAdmin || false;
+          }
+
+          currentUserRoles = roles;
+          
+          let dropdownItems = `
+            <a href="conta.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-violet-50 font-medium transition-colors">Minha Conta</a>
+          `;
+          
+          if (roles.includes('vendedor')) {
+            dropdownItems += `
+              <a href="painel-vendedor.html" class="block px-4 py-2.5 text-xs text-primary font-semibold hover:bg-violet-50 transition-colors border-t border-gray-100">Painel de Vendedor</a>
+            `;
+          }
+          if (roles.includes('afiliado')) {
+            dropdownItems += `
+              <a href="painel-afiliado.html" class="block px-4 py-2.5 text-xs text-amber-600 font-semibold hover:bg-amber-50 transition-colors border-t border-gray-100">Painel de Afiliado</a>
+            `;
+          }
+          if (isAdmin) {
+            dropdownItems += `
+              <a href="admin.html" class="block px-4 py-2.5 text-xs text-purple-700 font-semibold hover:bg-purple-50 transition-colors border-t border-gray-100">Painel Admin</a>
+            `;
+          }
+          
+          dropdownItems += `
+            <button id="btn-logout-header" class="w-full text-left block px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 font-semibold transition-colors border-t border-gray-100 cursor-pointer">Sair</button>
+          `;
+
+          renderAuthHeader(name, dropdownItems);
+        } catch (e) {
+          console.error('[MozShop] Erro ao ler dados do utilizador no Firestore (produto.html):', e);
+          // Header already shows authenticated state from step 1
+        }
+      } else {
+        currentUserRoles = [];
+        const currentPage = encodeURIComponent(window.location.href);
+        userMenuContainer.innerHTML = `
+          <a href="login.html?redirect=${currentPage}" id="btn-login-header" class="inline-flex items-center gap-1.5 bg-secondary text-white font-extrabold text-xs tracking-wider uppercase px-3.5 py-2 rounded-xl shadow-md hover:bg-amber-600 transition-all duration-300">
+            Entrar / Registar
+          </a>
+        `;
+      }
+
+      await loadProductDetails();
+    });
+
+    // Load Product Data
+    async function loadProductDetails() {
+      try {
+        const productRef = doc(db, 'produtos', productId);
+        const productDoc = await getDoc(productRef);
+
+        if (!productDoc.exists()) {
+          window.location.href = 'index.html';
+          return;
+        }
+
+        currentProduct = { id: productDoc.id, ...productDoc.data() };
+
+        // Populate fields
+        productTitle.textContent = currentProduct.nome;
+        productDesc.textContent = currentProduct.descricao;
+        productPrice.textContent = formatPrice(currentProduct.preco);
+        breadcrumbCategory.textContent = currentProduct.categoria;
+
+        // Location & Delivery Zones
+        const locationElem = document.getElementById('product-location');
+        const zonesElem = document.getElementById('product-delivery-zones');
+
+        if (locationElem) {
+          const locParts = [currentProduct.cidade, currentProduct.provincia].filter(Boolean);
+          locationElem.textContent = locParts.length > 0 ? locParts.join(', ') : 'Moçambique';
+        }
+
+        if (zonesElem) {
+          if (currentProduct.zonasEntrega && Array.isArray(currentProduct.zonasEntrega) && currentProduct.zonasEntrega.length > 0) {
+            zonesElem.textContent = currentProduct.zonasEntrega.join(', ');
+          } else {
+            zonesElem.textContent = 'Todas as zonas próximas';
+          }
+        }
+
+        // Image loading
+        if (currentProduct.fotos && currentProduct.fotos.length > 0) {
+          productImg.src = currentProduct.fotos[0];
+          productImg.alt = currentProduct.nome;
+          productImg.classList.remove('hidden');
+        } else {
+          productImgPlaceholder.classList.remove('hidden');
+        }
+
+        // Fetch seller/store details
+        const productStoreLogo = document.getElementById('product-store-logo');
+        const productStoreLink = document.getElementById('product-store-link');
+        
+        try {
+          let storeData = null;
+          let storeId = currentProduct.lojaId;
+
+          if (storeId) {
+            const lojaDoc = await getDoc(doc(db, 'lojas', storeId));
+            if (lojaDoc.exists()) {
+              storeData = { id: lojaDoc.id, ...lojaDoc.data() };
+            }
+          }
+
+          // Fallback if no lojaId or doc not found directly
+          if (!storeData && currentProduct.vendedorId) {
+            const sellerDoc = await getDoc(doc(db, 'utilizadores', currentProduct.vendedorId));
+            if (sellerDoc.exists() && sellerDoc.data().lojaId) {
+              storeId = sellerDoc.data().lojaId;
+              const lojaDoc = await getDoc(doc(db, 'lojas', storeId));
+              if (lojaDoc.exists()) {
+                storeData = { id: lojaDoc.id, ...lojaDoc.data() };
+              }
+            }
+            if (!storeData && sellerDoc.exists() && sellerDoc.data().vendedor) {
+              storeData = {
+                nome: sellerDoc.data().vendedor.nomeLoja || 'Loja MozShop',
+                provincia: currentProduct.provincia,
+                cidade: currentProduct.cidade
+              };
+            }
+          }
+
+          if (storeData) {
+            productStoreName.textContent = storeData.nome || 'Loja MozShop';
+            if (storeData.logo && productStoreLogo) {
+              productStoreLogo.innerHTML = `<img src="${storeData.logo}" alt="Logo" class="w-full h-full object-cover">`;
+            }
+            if (storeId && productStoreLink) {
+              productStoreLink.href = `loja.html?id=${storeId}`;
+            }
+
+            // Update location if present in storeData
+            const locationElem = document.getElementById('product-location');
+            if (locationElem && (storeData.cidade || storeData.provincia)) {
+              const locParts = [storeData.cidade, storeData.provincia].filter(Boolean);
+              locationElem.textContent = locParts.join(', ');
+            }
+          } else {
+            productStoreName.textContent = 'Loja Oficial';
+          }
+        } catch (e) {
+          console.error("Erro ao carregar detalhes da loja:", e);
+          productStoreName.textContent = 'Parceiro MozShop';
+        }
+
+        // Register affiliate click tracking
+        await trackAffiliateClick();
+
+        // Always render affiliate area
+        await renderAffiliateArea();
+
+        // Display dashboard container
+        productLoader.classList.add('hidden');
+        productContainer.classList.remove('hidden');
+
+      } catch (err) {
+        console.error("Erro ao carregar produto:", err);
+        window.location.href = 'index.html';
+      }
+    }
+
+    async function ensureAffiliateLinkForProduct(productId) {
+      const queryForLink = query(
+        collection(db, 'links_afiliado'),
+        where('afiliadoId', '==', currentUser.uid),
+        where('produtoId', '==', productId),
+        where('ativo', '==', true)
+      );
+      const snap = await getDocs(queryForLink);
+
+      if (!snap.empty) {
+        return snap.docs[0].data().codigo;
+      }
+
+      const code = generateRefCode();
+      await addDoc(collection(db, 'links_afiliado'), {
+        codigo: code,
+        afiliadoId: currentUser.uid,
+        produtoId: productId,
+        cliques: 0,
+        ativo: true,
+        criadoEm: serverTimestamp()
+      });
+
+      return code;
+    }
+
+    // Render Affiliate Panel controls
+    async function renderAffiliateArea() {
+      const isAffiliateUser = currentUserRoles.includes('afiliado');
+
+      if (!isAffiliateUser || !currentUser) {
+        affiliateBox.classList.add('hidden');
+        affiliateActionArea.innerHTML = '';
+        return;
+      }
+
+      const comm = currentProduct.comissaoAfiliado || 0;
+      const pct = (comm > 0 && comm <= 100)
+        ? comm
+        : (currentProduct.preco > 0 ? Math.min(100, Math.round((comm / currentProduct.preco) * 100)) : comm);
+      const earningsValue = Math.round((currentProduct.preco * pct) / 100);
+      affiliateCommissionCalc.textContent = `${formatPrice(earningsValue)} (${pct}%)`;
+
+      try {
+        const userDoc = await getDoc(doc(db, 'utilizadores', currentUser.uid));
+        if (!userDoc.exists() || !userDoc.data().papeis.includes('afiliado')) {
+          affiliateBox.classList.add('hidden');
+          affiliateActionArea.innerHTML = '';
+          return;
+        }
+
+        if (currentProduct.lojaId && userDoc.data().lojaId === currentProduct.lojaId) {
+          affiliateBox.classList.add('hidden');
+          affiliateActionArea.innerHTML = '';
+          return;
+        }
+
+        affiliateBox.classList.remove('hidden');
+        affiliateActionArea.innerHTML = `
+          <button id="btn-create-link" class="w-full bg-primary text-white font-heading font-extrabold text-xs tracking-wider uppercase py-2.5 rounded-lg hover:bg-violet-700 shadow-sm transition-all cursor-pointer">
+            Tornar-me Afiliado deste Produto
+          </button>
+        `;
+
+        document.getElementById('btn-create-link').addEventListener('click', generateLink);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // Generate new affiliate link
+    async function generateLink() {
+      const btn = document.getElementById('btn-create-link');
+      if (!btn) return;
+      btn.disabled = true;
+      btn.textContent = 'Gerando link...';
+
+      try {
+        const code = await ensureAffiliateLinkForProduct(currentProduct.id);
+        showAffiliateLink(code);
+      } catch (err) {
+        console.error("Erro ao gerar link:", err);
+        btn.disabled = false;
+        btn.textContent = 'Tornar-me Afiliado deste Produto';
+      }
+    }
+
+    // Display link & Copy button UI
+    function showAffiliateLink(code) {
+      const url = `${window.location.origin}${window.location.pathname}?id=${currentProduct.id}&ref=${code}`;
+      
+      affiliateActionArea.innerHTML = `
+        <div class="space-y-2">
+          <label class="block text-[10px] font-bold text-amber-800 uppercase tracking-wider">Teu link de divulgação:</label>
+          <div class="flex gap-2">
+            <input type="text" readonly value="${url}" id="aff-link-input" class="flex-grow bg-white border border-amber-300 text-xs font-semibold px-3 py-2.5 rounded-xl outline-none text-amber-900 select-all select-none">
+            <button id="btn-copy-link" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+              Copiar
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Copy to clipboard handler
+      document.getElementById('btn-copy-link').addEventListener('click', () => {
+        const input = document.getElementById('aff-link-input');
+        input.select();
+        input.setSelectionRange(0, 99999); // mobile compatibility
+        navigator.clipboard.writeText(input.value);
+
+        const btn = document.getElementById('btn-copy-link');
+        btn.textContent = 'Copiado!';
+        btn.classList.replace('bg-amber-500', 'bg-green-600');
+        btn.classList.replace('hover:bg-amber-600', 'hover:bg-green-700');
+        
+        setTimeout(() => {
+          btn.textContent = 'Copiar';
+          btn.classList.replace('bg-green-600', 'bg-amber-500');
+          btn.classList.replace('hover:bg-green-700', 'hover:bg-amber-600');
+        }, 2000);
+      });
+    }
+
+    // Buy Now Handler
+    btnBuyNow.addEventListener('click', () => {
+      if (!currentUser) {
+        const currentPage = encodeURIComponent(window.location.href);
+        window.location.href = `login.html?redirect=${currentPage}`;
+        return;
+      }
+      if (currentProduct) {
+        addToCart(currentProduct);
+        window.location.href = 'checkout.html';
+      }
+    });
+  </script>
+</body>
+</html>

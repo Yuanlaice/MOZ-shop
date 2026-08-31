@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja - MozShop</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C3AED',
+            secondary: '#F59E0B',
+            background: '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAFA;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Manrope', sans-serif;
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen flex flex-col antialiased bg-gray-50/50">
+
+  <!-- Header (Purple Full Density Header) -->
+  <header class="bg-primary text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-2 group flex-shrink-0">
+        <div class="h-9 w-9 rounded-xl bg-white text-primary flex items-center justify-center font-heading font-black text-xl shadow-md">
+          M
+        </div>
+        <span class="font-heading font-black text-xl tracking-tight text-white">
+          Moz<span class="text-secondary">Shop</span>
+        </span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="flex-grow max-w-xl mx-2 hidden sm:block">
+        <div class="relative">
+          <input type="text" id="header-search-input" placeholder="Pesquisar produtos nesta loja..." class="w-full bg-white text-gray-900 text-xs font-medium pl-4 pr-10 py-2.5 rounded-xl outline-none shadow-inner placeholder-gray-400 focus:ring-2 focus:ring-secondary transition-all">
+          <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 bg-primary text-white rounded-lg hover:bg-violet-800 transition-colors cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Auth State Header Area -->
+      <div class="flex items-center gap-3" id="user-menu-container">
+        <a href="login.html" id="btn-login-header" class="inline-flex items-center gap-1.5 bg-secondary text-white font-extrabold text-xs tracking-wider uppercase px-3.5 py-2 rounded-xl shadow-md hover:bg-amber-600 transition-all duration-300">
+          Entrar / Registar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Store Header Banner -->
+  <section class="bg-gradient-to-r from-violet-900 via-primary to-indigo-900 text-white py-8 px-4 sm:px-6 lg:px-8 border-b border-violet-800 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-between gap-6">
+      
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+        <!-- Logo -->
+        <div id="store-logo-box" class="h-20 w-20 rounded-2xl bg-white text-primary flex items-center justify-center font-heading font-black text-3xl shadow-xl flex-shrink-0 overflow-hidden border-2 border-white/20">
+          🏪
+        </div>
+        
+        <!-- Store Info -->
+        <div>
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+            <h1 id="store-name" class="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight">-</h1>
+            <span id="store-badge" class="bg-amber-400 text-gray-950 font-black text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm">Loja Oficial</span>
+          </div>
+          <p id="store-location" class="text-violet-200 text-xs sm:text-sm font-medium flex items-center justify-center sm:justify-start gap-1">
+            <span>📍</span> <span id="store-loc-text">-</span>
+          </p>
+          <p id="store-desc" class="text-violet-100 text-xs max-w-2xl font-medium mt-2 leading-relaxed">-</p>
+        </div>
+      </div>
+
+      <!-- Stats Pill -->
+      <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center gap-6 text-center shadow-lg flex-shrink-0">
+        <div>
+          <div id="store-products-count" class="font-heading font-black text-2xl text-secondary">0</div>
+          <div class="text-[10px] uppercase font-bold tracking-wider text-violet-200">Produtos</div>
+        </div>
+        <div class="w-px h-8 bg-white/20"></div>
+        <div>
+          <div class="font-heading font-black text-2xl text-white">4.9 ★</div>
+          <div class="text-[10px] uppercase font-bold tracking-wider text-violet-200">Avaliação</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 py-6 flex-grow w-full space-y-6">
+    
+    <!-- Title & Search -->
+    <div class="flex items-center justify-between border-l-4 border-secondary pl-3 py-0.5">
+      <h2 class="font-heading font-extrabold text-base sm:text-lg text-gray-900">Produtos da Loja</h2>
+      <span id="catalog-count" class="text-xs font-semibold text-gray-500">A carregar...</span>
+    </div>
+
+    <!-- Skeleton Loader -->
+    <div id="skeleton-loader" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3.5">
+      <div class="animate-pulse bg-white rounded-xl border border-gray-200 overflow-hidden h-64 flex flex-col">
+        <div class="bg-gray-200 h-36 w-full"></div>
+        <div class="p-2.5 flex-grow flex flex-col gap-2">
+          <div class="h-3 bg-gray-200 rounded w-1/2"></div>
+          <div class="h-3 bg-gray-200 rounded w-full"></div>
+          <div class="h-4 bg-gray-200 rounded w-3/4 mt-auto"></div>
+        </div>
+      </div>
+      <div class="animate-pulse bg-white rounded-xl border border-gray-200 overflow-hidden h-64 flex flex-col">
+        <div class="bg-gray-200 h-36 w-full"></div>
+        <div class="p-2.5 flex-grow flex flex-col gap-2">
+          <div class="h-3 bg-gray-200 rounded w-1/3"></div>
+          <div class="h-3 bg-gray-200 rounded w-full"></div>
+          <div class="h-4 bg-gray-200 rounded w-2/3 mt-auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="products-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3.5"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-gray-200 p-12 text-center text-gray-400">
+      <p class="font-bold text-sm">Esta loja ainda não tem produtos disponíveis.</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-violet-950 text-violet-300 text-xs py-8 border-t border-violet-900 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+      <p class="font-heading font-extrabold text-sm text-white">Moz<span class="text-secondary">Shop</span> Moçambique</p>
+      <p class="text-violet-400 text-[11px]">&copy; 2026 MozShop. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase Integration -->
+  <script type="module">
+    import { auth, db } from './src/firebase.js';
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const userMenuContainer = document.getElementById('user-menu-container');
+    const storeName = document.getElementById('store-name');
+    const storeLocText = document.getElementById('store-loc-text');
+    const storeDesc = document.getElementById('store-desc');
+    const storeLogoBox = document.getElementById('store-logo-box');
+    const storeProductsCount = document.getElementById('store-products-count');
+    const catalogCount = document.getElementById('catalog-count');
+
+    const productsGrid = document.getElementById('products-grid');
+    const skeletonLoader = document.getElementById('skeleton-loader');
+    const emptyState = document.getElementById('empty-state');
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const lojaId = urlParams.get('id');
+
+    // Auth Header Listener
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        const fallbackName = user.displayName || user.email || 'Utilizador';
+        renderAuthHeader(fallbackName);
+        try {
+          const uDoc = await getDoc(doc(db, 'utilizadores', user.uid));
+          if (uDoc.exists()) {
+            renderAuthHeader(uDoc.data().nome || fallbackName);
+          }
+        } catch (e) {}
+      }
+    });
+
+    function renderAuthHeader(name) {
+      userMenuContainer.innerHTML = `
+        <div class="relative group">
+          <button class="inline-flex items-center gap-1.5 bg-transparent hover:bg-white/10 text-white font-semibold text-xs py-1.5 px-2.5 rounded-xl transition-all duration-200 cursor-pointer outline-none">
+            <div class="h-7 w-7 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-xs shadow-sm">
+              ${name.charAt(0).toUpperCase()}
+            </div>
+            <span class="hidden sm:inline font-bold text-xs">Olá, ${name.split(' ')[0]}</span>
+          </button>
+          <div class="absolute right-0 mt-1 w-48 bg-white border border-gray-200 rounded-2xl shadow-xl py-1.5 hidden group-hover:block z-50">
+            <a href="conta.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-violet-50 font-medium">Minha Conta</a>
+            <button id="btn-logout-header" class="w-full text-left block px-4 py-2 text-xs text-red-600 hover:bg-red-50 font-semibold border-t border-gray-100 cursor-pointer">Sair</button>
+          </div>
+        </div>
+      `;
+      const btnLogout = document.getElementById('btn-logout-header');
+      if (btnLogout) {
+        btnLogout.addEventListener('click', async () => {
+          await signOut(auth);
+          window.location.reload();
+        });
+      }
+    }
+
+    // Load Store Profile & Products
+    async function loadStore() {
+      if (!lojaId) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      try {
+        const lojaDoc = await getDoc(doc(db, 'lojas', lojaId));
+        if (!lojaDoc.exists()) {
+          window.location.href = 'index.html';
+          return;
+        }
+
+        const loja = lojaDoc.data();
+        storeName.textContent = loja.nome || 'Loja MozShop';
+        storeLocText.textContent = [loja.cidade, loja.provincia].filter(Boolean).join(', ') || 'Moçambique';
+        storeDesc.textContent = loja.descricao || 'Sem descrição fornecida.';
+
+        if (loja.logo) {
+          storeLogoBox.innerHTML = `<img src="${loja.logo}" alt="Logo" class="w-full h-full object-cover">`;
+        } else {
+          storeLogoBox.textContent = (loja.nome || 'L').charAt(0).toUpperCase();
+        }
+
+        // Fetch store products
+        const q = query(
+          collection(db, 'produtos'),
+          where('lojaId', '==', lojaId),
+          where('ativo', '==', true),
+          where('aprovado', '==', true)
+        );
+        const snap = await getDocs(q);
+
+        skeletonLoader.classList.add('hidden');
+
+        if (snap.size === 0) {
+          emptyState.classList.remove('hidden');
+          storeProductsCount.textContent = '0';
+          catalogCount.textContent = '0 produtos';
+          return;
+        }
+
+        storeProductsCount.textContent = snap.size;
+        catalogCount.textContent = `${snap.size} produtos encontrados`;
+        productsGrid.classList.remove('hidden');
+
+        snap.forEach(docSnap => {
+          const product = { id: docSnap.id, ...docSnap.data() };
+          productsGrid.appendChild(createProductCard(product));
+        });
+
+      } catch (err) {
+        console.error("Erro ao carregar loja:", err);
+        window.location.href = 'index.html';
+      }
+    }
+
+    function createProductCard(product) {
+      const card = document.createElement('a');
+      card.href = `produto.html?id=${product.id}`;
+      card.className = 'bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col group';
+
+      const photoUrl = (product.fotos && product.fotos.length > 0) ? product.fotos[0] : '';
+      const formattedPrice = new Intl.NumberFormat('pt-MZ', { style: 'decimal', minimumFractionDigits: 0 }).format(product.preco) + ' MZN';
+
+      card.innerHTML = `
+        <div class="relative bg-gray-100 aspect-square w-full overflow-hidden">
+          ${photoUrl ? `<img src="${photoUrl}" alt="${product.nome}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">` : `
+            <div class="w-full h-full flex flex-col items-center justify-center bg-violet-50 text-violet-400 text-xs font-bold">
+              Sem Foto
+            </div>
+          `}
+        </div>
+        <div class="p-2.5 flex flex-col flex-grow justify-between gap-1.5">
+          <h3 class="text-xs font-extrabold text-gray-900 line-clamp-2 leading-snug group-hover:text-primary transition-colors">${product.nome}</h3>
+          <div class="mt-auto">
+            <span class="text-sm font-black text-primary">${formattedPrice}</span>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    loadStore();
+  </script>
+</body>
+</html>

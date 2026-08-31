@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MozShop - O Shopping de Afiliados de Moçambique</title>
+  <meta name="description" content="Descubra produtos incríveis na MozShop, partilhe links de afiliados e ganhe comissões a cada venda realizada.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C3AED',   // Violet-600
+            secondary: '#F59E0B', // Amber-500
+            background: '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F4F5;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Manrope', sans-serif;
+    }
+    .drawer-open {
+      overflow: hidden;
+    }
+    .scrollbar-hidden {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .scrollbar-hidden::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .mobile-home-header {
+        padding: 0.5rem 0.75rem !important;
+      }
+      .mobile-home-header .header-top {
+        min-height: 56px;
+      }
+      .mobile-home-header .header-top button,
+      .mobile-home-header .header-top a {
+        height: 2rem;
+        width: 2rem;
+        padding: 0;
+      }
+      .mobile-home-search {
+        margin: 0 0.75rem 0.625rem !important;
+      }
+      .mobile-home-search input {
+        height: 44px !important;
+        border-radius: 999px !important;
+        padding-left: 0.95rem !important;
+        padding-right: 3.25rem !important;
+        font-size: 0.9rem !important;
+      }
+      .mobile-home-search button {
+        height: 36px !important;
+        width: 36px !important;
+      }
+      .mobile-home-hero {
+        margin: 0 0.6rem 0.5rem !important;
+        padding: 0.7rem !important;
+        border-radius: 16px !important;
+      }
+      .mobile-home-hero .hero-title {
+        font-size: 1rem !important;
+        line-height: 1.15 !important;
+      }
+      .mobile-home-hero .hero-copy {
+        font-size: 0.78rem !important;
+        line-height: 1.3 !important;
+      }
+      .mobile-home-hero .hero-actions {
+        gap: 0.4rem !important;
+        margin-top: 0.45rem !important;
+      }
+      .mobile-home-hero .hero-primary {
+        height: 36px !important;
+        border-radius: 10px !important;
+        font-size: 0.7rem !important;
+        padding: 0 0.75rem !important;
+      }
+      .mobile-home-hero .hero-secondary {
+        height: 32px !important;
+        padding: 0 0.6rem !important;
+        border-radius: 999px !important;
+        font-size: 0.66rem !important;
+      }
+      .mobile-home-categories {
+        margin: 0 0.75rem 0.625rem !important;
+        padding: 0.7rem 0.7rem 0.6rem !important;
+        border-radius: 16px !important;
+      }
+      .mobile-home-categories .category-chip {
+        min-width: 62px !important;
+        width: 62px !important;
+        height: 64px !important;
+        padding: 0.3rem !important;
+        border-radius: 10px !important;
+      }
+      .mobile-home-categories .category-chip .icon-wrap {
+        height: 1.4rem !important;
+        width: 1.4rem !important;
+      }
+      .mobile-home-categories .category-chip .chip-label {
+        font-size: 0.60rem !important;
+        line-height: 1.05 !important;
+      }
+      .mobile-home-products {
+        margin: 0 0.75rem 0.625rem !important;
+        padding: 0.75rem !important;
+        border-radius: 16px !important;
+      }
+      .mobile-home-products .mobile-filter-row {
+        gap: 0.4rem !important;
+        margin-top: 0.5rem !important;
+        padding-right: 2rem !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-home-products .mobile-filter-row > * {
+        height: 34px !important;
+        border-radius: 999px !important;
+        padding: 0 0.65rem !important;
+        font-size: 0.68rem !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+      .mobile-trust-bar {
+        padding-right: 2rem !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-trust-bar > span {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+      }
+      .mobile-home-products #products-grid,
+      .mobile-home-products #offers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.5rem !important;
+        margin-top: 0.75rem !important;
+      }
+      .mobile-home-product-card {
+        border-radius: 12px !important;
+      }
+      .mobile-home-product-card .media-frame {
+        height: 6.2rem !important;
+      }
+      .mobile-home-product-card .card-title {
+        font-size: 0.68rem !important;
+        line-height: 1.15 !important;
+      }
+      .mobile-home-product-card .card-meta {
+        font-size: 0.6rem !important;
+      }
+      .mobile-home-product-card .card-price {
+        font-size: 0.8rem !important;
+      }
+      .mobile-home-bottom-nav {
+        height: 64px !important;
+        padding-bottom: env(safe-area-inset-bottom) !important;
+      }
+      .mobile-home-bottom-nav a {
+        padding: 0.35rem 0.2rem !important;
+        font-size: 0.65rem !important;
+      }
+      .mobile-home-bottom-nav a svg {
+        width: 1.1rem !important;
+        height: 1.1rem !important;
+      }
+      .mobile-home-main {
+        padding-bottom: calc(6.25rem + env(safe-area-inset-bottom)) !important;
+      }
+      .mobile-home-compact-section {
+        margin-bottom: 0.4rem !important;
+      }
+      .mobile-home-compact-section .chip-pill {
+        padding: 0.4rem 0.7rem !important;
+        font-size: 0.68rem !important;
+        border-radius: 999px !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen flex flex-col antialiased">
+
+  <!-- Header & Navigation -->
+  <!-- Header & Navigation -->
+  <header class="mobile-home-header sticky top-0 z-50 border-b border-white/10 bg-primary text-white shadow-md">
+    <div class="mx-auto flex max-w-[1400px] flex-col gap-2 px-3 py-2.5 sm:px-4 lg:px-6">
+      <!-- Desktop Header Row -->
+      <div class="hidden md:flex items-center justify-between gap-4">
+        <!-- Logo -->
+        <a href="index.html" class="flex flex-shrink-0 items-center gap-2 group" id="nav-logo">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-primary font-heading text-2xl font-black shadow-md transition-transform duration-300 group-hover:scale-105">
+            M
+          </div>
+          <span class="font-heading text-xl font-extrabold tracking-tight text-white">
+            Moz<span class="text-secondary">Shop</span>
+          </span>
+        </a>
+
+        <!-- Central Search & Location Dropdown -->
+        <div class="flex-1 max-w-3xl flex items-center gap-2">
+          <div class="relative flex-1">
+            <input type="text" id="search-input" placeholder="Pesquisar produtos, marcas e categorias..." class="w-full rounded-2xl border border-white/20 bg-white py-2.5 pl-4 pr-11 text-sm font-medium text-gray-800 shadow-inner outline-none transition-all placeholder:text-gray-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-400">
+            <button id="btn-search" class="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-xl bg-secondary p-2 text-white transition-colors hover:bg-amber-600" title="Pesquisar">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Location Dropdown -->
+          <div class="flex items-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white shadow-xs flex-shrink-0">
+            <span class="text-sm">📍</span>
+            <select id="header-location-select" class="bg-transparent text-white font-bold outline-none cursor-pointer">
+              <option value="Maputo" class="text-gray-900">Maputo</option>
+              <option value="Maputo Província" class="text-gray-900">Maputo Província</option>
+              <option value="Gaza" class="text-gray-900">Gaza</option>
+              <option value="Inhambane" class="text-gray-900">Inhambane</option>
+              <option value="Sofala" class="text-gray-900">Sofala</option>
+              <option value="Manica" class="text-gray-900">Manica</option>
+              <option value="Tete" class="text-gray-900">Tete</option>
+              <option value="Zambézia" class="text-gray-900">Zambézia</option>
+              <option value="Nampula" class="text-gray-900">Nampula</option>
+              <option value="Niassa" class="text-gray-900">Niassa</option>
+              <option value="Cabo Delgado" class="text-gray-900">Cabo Delgado</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Right Action Icons & User Menu -->
+        <div class="flex items-center gap-3">
+          <a id="favorites-trigger" href="favoritos.html" class="relative rounded-xl border border-white/20 bg-white/10 p-2.5 text-white transition-colors hover:bg-white/20" title="Favoritos">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L9 7.06l-1.318-1.318a4.5 4.5 0 116.364 6.364l-6.364 6.364-6.364-6.364a4.5 4.5 0 010-6.364z" />
+            </svg>
+            <span id="favorites-count" class="hidden absolute -right-1 -top-1 min-w-[18px] rounded-full bg-secondary px-1 py-0.5 text-[10px] font-black leading-none text-white text-center">0</span>
+          </a>
+          <a id="cart-trigger" href="carrinho.html" class="relative rounded-xl border border-white/20 bg-white/10 p-2.5 text-white transition-colors hover:bg-white/20" title="Carrinho">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" />
+              <circle cx="9" cy="19" r="1.5" />
+              <circle cx="17" cy="19" r="1.5" />
+            </svg>
+            <span id="cart-count" class="hidden absolute -right-1 -top-1 min-w-[18px] rounded-full bg-secondary px-1 py-0.5 text-[10px] font-black leading-none text-white text-center">0</span>
+          </a>
+          <div class="relative" id="user-menu-container">
+            <a href="login.html" id="btn-login-header" class="inline-flex items-center gap-1.5 bg-secondary text-white font-extrabold text-xs tracking-wider uppercase px-4 py-2.5 rounded-xl shadow-md hover:bg-amber-600 transition-all duration-300">
+              Entrar / Registar
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Header Rows -->
+      <div class="flex flex-col gap-2 md:hidden">
+        <!-- Line 1 -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="menu-toggle-button" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white" title="Menu">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <a href="index.html" class="flex items-center gap-2">
+              <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-primary font-heading text-lg font-black shadow-md">
+                M
+              </div>
+              <span class="font-heading text-base font-extrabold text-white">
+                Moz<span class="text-secondary">Shop</span>
+              </span>
+            </a>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a href="favoritos.html" class="relative rounded-xl border border-white/20 bg-white/10 p-2 text-white" title="Favoritos">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L9 7.06l-1.318-1.318a4.5 4.5 0 116.364 6.364l-6.364 6.364-6.364-6.364a4.5 4.5 0 010-6.364z" />
+              </svg>
+            </a>
+            <a href="carrinho.html" class="relative rounded-xl border border-white/20 bg-white/10 p-2 text-white" title="Carrinho">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" />
+                <circle cx="9" cy="19" r="1.5" />
+                <circle cx="17" cy="19" r="1.5" />
+              </svg>
+              <span id="cart-count-mobile" class="hidden absolute -right-1 -top-1 min-w-[16px] rounded-full bg-secondary px-1 py-0.5 text-[10px] font-black leading-none text-white text-center">0</span>
+            </a>
+            <a href="conta.html" class="rounded-xl border border-white/20 bg-white/10 p-2 text-white" title="Conta">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.121A3 3 0 016.5 16h11a3 3 0 011.379.121M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 8a6 6 0 10-12 0" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <!-- Line 2: Large Search Bar -->
+        <div class="relative w-full">
+          <input type="text" id="search-input-mobile" placeholder="Pesquisar produtos, marcas e categorias..." class="w-full rounded-full border border-white/20 bg-white py-2 pl-4 pr-10 text-xs font-medium text-gray-800 shadow-inner outline-none placeholder:text-gray-400 focus:ring-2 focus:ring-amber-400">
+          <button id="btn-search-mobile" class="absolute right-1 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-white" title="Pesquisar">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="hidden border-b border-gray-200 bg-white/95 backdrop-blur-sm md:block">
+    <div class="mx-auto flex max-w-[1400px] items-center gap-2 overflow-x-auto px-3 py-2.5 sm:px-4 lg:px-6">
+      <a href="index.html" class="rounded-full bg-primary px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">Início</a>
+      <a href="categorias.html" class="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-700 transition-colors hover:border-violet-200 hover:text-primary">Categorias</a>
+      <a href="#offers-grid" class="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-700 transition-colors hover:border-violet-200 hover:text-primary">Ofertas</a>
+      <a href="#best-sellers-grid" class="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-700 transition-colors hover:border-violet-200 hover:text-primary">Mais vendidos</a>
+      <a href="#products-grid" class="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-700 transition-colors hover:border-violet-200 hover:text-primary">Novidades</a>
+      <a href="conta.html" class="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-700 transition-colors hover:border-violet-200 hover:text-primary">Vender</a>
+    </div>
+  </nav>
+
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-[60] hidden bg-black/50 backdrop-blur-sm"></div>
+  <aside id="mobile-drawer" class="fixed left-0 top-0 z-[70] flex h-full w-[84%] max-w-[320px] -translate-x-full flex-col border-r border-gray-200 bg-white shadow-2xl transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-gray-100 px-4 py-4">
+      <div>
+        <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-gray-400">MozShop</p>
+        <h3 class="font-heading text-base font-black text-gray-900">Menu</h3>
+      </div>
+      <button id="close-mobile-drawer" type="button" class="rounded-full bg-gray-100 p-2 text-gray-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-3 py-3">
+      <div class="mb-4 rounded-2xl bg-violet-50 p-3">
+        <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-violet-600">Olá</p>
+        <p id="drawer-user-name" class="mt-1 font-heading text-sm font-bold text-gray-900">Utilizador</p>
+      </div>
+      <div class="space-y-1">
+        <a href="index.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>🏠</span> Início</a>
+        <a href="categorias.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>🛍️</span> Categorias</a>
+        <a href="index.html#offers-grid" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>🔥</span> Ofertas</a>
+        <a href="index.html#best-sellers-grid" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>⭐</span> Mais vendidos</a>
+        <a href="favoritos.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>❤️</span> Favoritos</a>
+        <a href="carrinho.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>🛒</span> Carrinho</a>
+      </div>
+      <div class="mt-5 border-t border-gray-100 pt-4">
+        <p class="mb-2 px-1 text-[10px] font-extrabold uppercase tracking-[0.24em] text-gray-400">Conta</p>
+        <a href="conta.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>👤</span> Minha conta</a>
+        <a href="conta.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>📦</span> Meus pedidos</a>
+        <a href="conta.html" class="drawer-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-violet-50 hover:text-primary"><span>⚙️</span> Configurações</a>
+      </div>
+      <div class="mt-5 border-t border-gray-100 pt-4">
+        <a href="conta.html" class="drawer-link flex items-center gap-3 rounded-xl bg-secondary px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors"><span>🏪</span> Vender no MozShop</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="mobile-home-main mx-auto flex w-full max-w-[1400px] flex-grow flex-col gap-3 px-3 py-2.5 pb-[5.25rem] sm:px-4 sm:py-4 sm:pb-6 lg:px-6 lg:py-6" style="padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));">
+    <div class="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6">
+      <!-- Desktop Sidebar -->
+      <aside class="hidden lg:block">
+        <div class="sticky top-24 rounded-[24px] border border-gray-200 bg-white p-4 shadow-sm">
+          <div class="mb-3 flex items-center gap-2">
+            <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-gray-400">Navegar</p>
+              <h2 class="font-heading text-sm font-extrabold text-gray-900">Categorias</h2>
+            </div>
+          </div>
+          <div class="space-y-2" id="categories-sidebar-list">
+            <button data-category="todos" class="category-filter active flex w-full items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-left text-sm font-semibold text-primary outline-none transition-all hover:bg-violet-100" id="filter-all-desktop">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">✦</span>
+              <span>Todos</span>
+            </button>
+            <button data-category="celulares" class="category-filter flex w-full items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-700 outline-none transition-all hover:border-violet-200 hover:text-primary" id="filter-phones-desktop">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-600">📱</span>
+              <span>Celulares</span>
+            </button>
+            <button data-category="tecnologia" class="category-filter flex w-full items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-700 outline-none transition-all hover:border-violet-200 hover:text-primary">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">💻</span>
+              <span>Tecnologia</span>
+            </button>
+            <button data-category="roupa" class="category-filter flex w-full items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-700 outline-none transition-all hover:border-violet-200 hover:text-primary" id="filter-clothes-desktop">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">👕</span>
+              <span>Moda</span>
+            </button>
+            <button data-category="casa" class="category-filter flex w-full items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-700 outline-none transition-all hover:border-violet-200 hover:text-primary">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-amber-600">🏠</span>
+              <span>Casa</span>
+            </button>
+            <button data-category="beleza" class="category-filter flex w-full items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-700 outline-none transition-all hover:border-violet-200 hover:text-primary">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-100 text-rose-600">✨</span>
+              <span>Beleza</span>
+            </button>
+            <button data-category="alimentacao" class="category-filter flex w-full items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-700 outline-none transition-all hover:border-violet-200 hover:text-primary">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600">🍽️</span>
+              <span>Alimentação</span>
+            </button>
+            <button data-category="acessorios" class="category-filter flex w-full items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-700 outline-none transition-all hover:border-violet-200 hover:text-primary">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-100 text-purple-600">👜</span>
+              <span>Acessórios</span>
+            </button>
+            <button data-category="automoveis" class="category-filter flex w-full items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-700 outline-none transition-all hover:border-violet-200 hover:text-primary">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-100 text-red-600">🚗</span>
+              <span>Automóveis</span>
+            </button>
+            <button data-category="livros" class="category-filter flex w-full items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-700 outline-none transition-all hover:border-violet-200 hover:text-primary">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-100 text-teal-600">📚</span>
+              <span>Livros</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Container -->
+      <div class="flex flex-col gap-4">
+        <!-- Hero Banner Section -->
+        <section class="relative overflow-hidden rounded-3xl border border-violet-200 bg-gradient-to-r from-violet-800 via-purple-700 to-indigo-900 p-5 sm:p-7 text-white shadow-md">
+          <div class="flex items-center justify-between gap-6">
+            <!-- Left Content -->
+            <div class="flex-1 max-w-xl space-y-3">
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-amber-300">Marketplace Moçambicano</p>
+              <h1 class="font-heading text-xl sm:text-3xl font-black leading-tight">Compre em Moçambique</h1>
+              <p class="text-xs sm:text-sm text-violet-100 leading-relaxed">Encontre produtos de vendedores locais com uma experiência simples, segura e rápida.</p>
+              <div class="pt-2">
+                <a href="#products-grid" class="inline-flex items-center gap-2 rounded-2xl bg-secondary px-5 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-lg shadow-amber-500/20 hover:bg-amber-600 transition-all hover:scale-105">
+                  <span>Explorar Produtos</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Content (Desktop Only) -->
+            <div class="hidden md:flex items-center gap-6 flex-shrink-0">
+              <div class="flex flex-col gap-2.5">
+                <a href="conta.html" class="inline-flex items-center justify-center rounded-2xl border-2 border-white/30 bg-white/10 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-xs transition-all hover:bg-white hover:text-primary">
+                  Afiliar-me
+                </a>
+                <a href="conta.html" class="inline-flex items-center justify-center rounded-2xl border-2 border-white/30 bg-white/10 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-xs transition-all hover:bg-white hover:text-primary">
+                  Vender no MozShop
+                </a>
+              </div>
+              <!-- Shopping Bag SVG Illustration -->
+              <div class="flex h-24 w-24 items-center justify-center rounded-3xl bg-white/10 backdrop-blur-xs border border-white/20 p-4 text-amber-300 shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categories Row -->
+        <section class="rounded-3xl border border-gray-200 bg-white p-3.5 sm:p-5 shadow-sm">
+          <div class="mb-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-gray-400">Navegar</p>
+                <h2 class="font-heading text-sm sm:text-base font-extrabold text-gray-900">Categorias</h2>
+              </div>
+            </div>
+            <a href="categorias.html" class="text-xs font-bold text-primary hover:underline">Ver tudo →</a>
+          </div>
+
+          <div class="overflow-x-auto pb-2 scrollbar-hidden" id="categories-filter-bar-mobile">
+            <div class="flex min-w-max gap-2 sm:gap-3">
+              <button data-category="todos" class="category-chip category-filter active flex min-w-[72px] flex-col items-center gap-1.5 rounded-2xl border border-violet-200 bg-violet-50 p-2 text-center text-xs font-bold text-primary outline-none transition-all" id="filter-all-mobile">
+                <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-xs">✦</span>
+                <span class="chip-label text-[11px]">Todos</span>
+              </button>
+              <button data-category="roupa" class="category-chip category-filter flex min-w-[72px] flex-col items-center gap-1.5 rounded-2xl border border-gray-200 bg-white p-2 text-center text-xs font-bold text-gray-700 outline-none transition-all hover:border-emerald-200 hover:text-emerald-600" id="filter-clothes-mobile">
+                <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 shadow-xs">👕</span>
+                <span class="chip-label text-[11px]">Moda</span>
+              </button>
+              <button data-category="celulares" class="category-chip category-filter flex min-w-[72px] flex-col items-center gap-1.5 rounded-2xl border border-gray-200 bg-white p-2 text-center text-xs font-bold text-gray-700 outline-none transition-all hover:border-blue-200 hover:text-blue-600" id="filter-phones-mobile">
+                <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600 shadow-xs">📱</span>
+                <span class="chip-label text-[11px]">Celular</span>
+              </button>
+              <button data-category="tecnologia" class="category-chip category-filter flex min-w-[72px] flex-col items-center gap-1.5 rounded-2xl border border-gray-200 bg-white p-2 text-center text-xs font-bold text-gray-700 outline-none transition-all hover:border-indigo-200 hover:text-indigo-600">
+                <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 shadow-xs">💻</span>
+                <span class="chip-label text-[11px]">Tech</span>
+              </button>
+              <button data-category="casa" class="category-chip category-filter flex min-w-[72px] flex-col items-center gap-1.5 rounded-2xl border border-gray-200 bg-white p-2 text-center text-xs font-bold text-gray-700 outline-none transition-all hover:border-amber-200 hover:text-amber-600">
+                <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-600 shadow-xs">🏠</span>
+                <span class="chip-label text-[11px]">Casa</span>
+              </button>
+              <button data-category="beleza" class="category-chip category-filter flex min-w-[72px] flex-col items-center gap-1.5 rounded-2xl border border-gray-200 bg-white p-2 text-center text-xs font-bold text-gray-700 outline-none transition-all hover:border-rose-200 hover:text-rose-600">
+                <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl bg-rose-100 text-rose-600 shadow-xs">✨</span>
+                <span class="chip-label text-[11px]">Beleza</span>
+              </button>
+              <button data-category="alimentacao" class="category-chip category-filter flex min-w-[72px] flex-col items-center gap-1.5 rounded-2xl border border-gray-200 bg-white p-2 text-center text-xs font-bold text-gray-700 outline-none transition-all hover:border-orange-200 hover:text-orange-600">
+                <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-600 shadow-xs">🍽️</span>
+                <span class="chip-label text-[11px]">Comida</span>
+              </button>
+              <button data-category="acessorios" class="category-chip category-filter flex min-w-[72px] flex-col items-center gap-1.5 rounded-2xl border border-gray-200 bg-white p-2 text-center text-xs font-bold text-gray-700 outline-none transition-all hover:border-purple-200 hover:text-purple-600">
+                <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 text-purple-600 shadow-xs">👜</span>
+                <span class="chip-label text-[11px]">Acessórios</span>
+              </button>
+              <button data-category="automoveis" class="category-chip category-filter flex min-w-[72px] flex-col items-center gap-1.5 rounded-2xl border border-gray-200 bg-white p-2 text-center text-xs font-bold text-gray-700 outline-none transition-all hover:border-red-200 hover:text-red-600">
+                <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 text-red-600 shadow-xs">🚗</span>
+                <span class="chip-label text-[11px]">Carros</span>
+              </button>
+              <button data-category="livros" class="category-chip category-filter flex min-w-[72px] flex-col items-center gap-1.5 rounded-2xl border border-gray-200 bg-white p-2 text-center text-xs font-bold text-gray-700 outline-none transition-all hover:border-teal-200 hover:text-teal-600">
+                <span class="icon-wrap flex h-9 w-9 items-center justify-center rounded-xl bg-teal-100 text-teal-600 shadow-xs">📚</span>
+                <span class="chip-label text-[11px]">Livros</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Produtos em Destaque Section -->
+        <section class="mobile-home-products rounded-3xl border border-gray-200 bg-white p-3.5 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="font-heading text-base sm:text-lg font-black text-gray-900 flex items-center gap-2">
+                <span>Produtos em destaque</span>
+                <span class="text-base">🔥</span>
+              </h2>
+              <p class="text-xs text-gray-500 hidden sm:block">Produtos reais de vendedores locais, organizados para compra rápida.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-gray-500 hidden sm:inline" id="products-count">Carregando...</span>
+              <a href="#products-grid" class="text-xs font-bold text-primary hover:underline">Ver tudo →</a>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="relative w-full overflow-hidden mt-2">
+            <div class="mobile-filter-row flex items-center gap-2 overflow-x-auto pb-1.5 pr-8 scrollbar-hidden scroll-smooth">
+              <div class="flex shrink-0 items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 shadow-xs">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <select id="province-filter" class="cursor-pointer bg-transparent font-bold text-gray-700 outline-none">
+                  <option value="todas">Todas as províncias</option>
+                  <option value="Maputo Cidade">Maputo Cidade</option>
+                  <option value="Maputo Província">Maputo Província</option>
+                  <option value="Gaza">Gaza</option>
+                  <option value="Inhambane">Inhambane</option>
+                  <option value="Sofala">Sofala</option>
+                  <option value="Manica">Manica</option>
+                  <option value="Tete">Tete</option>
+                  <option value="Zambézia">Zambézia</option>
+                  <option value="Nampula">Nampula</option>
+                  <option value="Niassa">Niassa</option>
+                  <option value="Cabo Delgado">Cabo Delgado</option>
+                </select>
+              </div>
+
+              <select id="price-filter" class="shrink-0 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 shadow-xs outline-none">
+                <option value="todas">Preço</option>
+                <option value="ate500">Até 500 MZN</option>
+                <option value="500-1000">500 - 1000 MZN</option>
+                <option value="1000-5000">1000 - 5000 MZN</option>
+                <option value="5000+">5000+ MZN</option>
+              </select>
+
+              <select id="rating-filter" class="shrink-0 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 shadow-xs outline-none">
+                <option value="todas">Avaliação</option>
+                <option value="4">4.0+</option>
+                <option value="4.5">4.5+</option>
+              </select>
+
+              <button id="sales-filter" type="button" class="shrink-0 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 shadow-xs transition-all hover:border-violet-200 hover:text-primary">Mais vendidos</button>
+
+              <button type="button" class="shrink-0 flex items-center justify-center h-8 w-8 rounded-full border border-gray-200 bg-white text-gray-600 shadow-xs transition-all hover:border-primary hover:text-primary" title="Mais Filtros">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+              </button>
+            </div>
+            <!-- Indicator gradient on right margin -->
+            <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent"></div>
+          </div>
+
+          <div id="skeleton-loader" class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-4 xl:grid-cols-5">
+            <div class="flex h-64 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white animate-pulse">
+              <div class="h-36 w-full bg-gray-200"></div>
+              <div class="flex flex-grow flex-col gap-2 p-2.5">
+                <div class="h-3 w-1/2 rounded bg-gray-200"></div>
+                <div class="h-3 w-full rounded bg-gray-200"></div>
+                <div class="mt-auto h-4 w-3/4 rounded bg-gray-200"></div>
+              </div>
+            </div>
+            <div class="flex h-64 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white animate-pulse">
+              <div class="h-36 w-full bg-gray-200"></div>
+              <div class="flex flex-grow flex-col gap-2 p-2.5">
+                <div class="h-3 w-1/3 rounded bg-gray-200"></div>
+                <div class="h-3 w-full rounded bg-gray-200"></div>
+                <div class="mt-auto h-4 w-2/3 rounded bg-gray-200"></div>
+              </div>
+            </div>
+            <div class="flex h-64 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white animate-pulse">
+              <div class="h-36 w-full bg-gray-200"></div>
+              <div class="flex flex-grow flex-col gap-2 p-2.5">
+                <div class="h-3 w-1/2 rounded bg-gray-200"></div>
+                <div class="h-3 w-full rounded bg-gray-200"></div>
+                <div class="mt-auto h-4 w-3/4 rounded bg-gray-200"></div>
+              </div>
+            </div>
+            <div class="flex h-64 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white animate-pulse">
+              <div class="h-36 w-full bg-gray-200"></div>
+              <div class="flex flex-grow flex-col gap-2 p-2.5">
+                <div class="h-3 w-1/4 rounded bg-gray-200"></div>
+                <div class="h-3 w-full rounded bg-gray-200"></div>
+                <div class="mt-auto h-4 w-1/2 rounded bg-gray-200"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="products-grid" class="mt-4 hidden grid grid-cols-2 gap-2 sm:gap-3.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"></div>
+
+          <div id="no-products-message" class="mt-4 hidden flex flex-col items-center justify-center rounded-2xl border border-gray-200 bg-white py-12 text-center">
+            <div class="mb-3 rounded-full bg-violet-50 p-3 text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <h3 class="mb-1 font-heading text-base font-bold text-gray-800">Nenhum produto encontrado</h3>
+            <p class="max-w-xs text-xs text-gray-500">Não foram encontrados produtos para esta combinação de filtros.</p>
+          </div>
+        </section>
+
+        <section class="rounded-[24px] border border-gray-200 bg-white p-3 shadow-sm sm:p-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-heading text-base font-extrabold text-gray-900">⚡ Ofertas</h2>
+              <p class="text-sm text-gray-500">Produtos com destaque promocional ou descontos.</p>
+            </div>
+          </div>
+          <div id="offers-grid" class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-4 xl:grid-cols-5"></div>
+          <div id="offers-empty-message" class="mt-4 hidden rounded-2xl border border-dashed border-gray-200 bg-gray-50 py-8 text-center text-sm text-gray-500">Ainda não há ofertas disponíveis neste momento.</div>
+        </section>
+
+        <section id="best-sellers-grid" class="hidden rounded-[24px] border border-gray-200 bg-white p-3 shadow-sm sm:p-4 md:hidden">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-heading text-base font-extrabold text-gray-900">⭐ Mais vendidos</h2>
+              <p class="text-sm text-gray-500">Os produtos com melhor desempenho entre os compradores.</p>
+            </div>
+          </div>
+          <div id="best-sellers-list" class="mt-3 space-y-2"></div>
+        </section>
+
+        <section class="relative overflow-hidden rounded-2xl border border-violet-100 bg-violet-50/70 p-2.5 shadow-sm">
+          <div class="mobile-trust-bar flex items-center gap-2 overflow-x-auto pb-1 pr-8 scrollbar-hidden scroll-smooth">
+            <span class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-2 text-[11px] font-semibold text-gray-700 shadow-sm"><span>🔒</span> Compra segura</span>
+            <span class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-2 text-[11px] font-semibold text-gray-700 shadow-sm"><span>🚚</span> Entrega pelo vendedor</span>
+            <span class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-2 text-[11px] font-semibold text-gray-700 shadow-sm"><span>💬</span> Contacto direto</span>
+          </div>
+          <!-- Right edge gradient indicator for trust bar -->
+          <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-violet-50 via-violet-50/80 to-transparent"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="sheet-overlay" class="fixed inset-0 z-[80] hidden bg-black/40 backdrop-blur-sm"></div>
+  <div id="sheet-panel" class="fixed inset-x-0 bottom-0 z-[90] flex translate-y-full flex-col rounded-t-[24px] border border-gray-200 bg-white shadow-[0_-12px_30px_rgba(0,0,0,0.14)] transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+      <h3 id="sheet-title" class="font-heading text-sm font-extrabold text-gray-900">Detalhes</h3>
+      <button id="close-sheet" type="button" class="rounded-full bg-gray-100 p-2 text-gray-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="sheet-body" class="max-h-[70vh] overflow-y-auto px-4 py-4"></div>
+  </div>
+
+  <footer class="mt-8 border-t border-gray-200 bg-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+      <div class="flex items-center gap-2">
+        <div class="h-6 w-6 rounded-lg bg-primary flex items-center justify-center text-white font-heading font-black text-xs">M</div>
+        <span class="font-heading font-black text-gray-900 tracking-tight">MozShop</span>
+        <span class="text-gray-400">© 2026. Todos os direitos reservados.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#" class="hover:text-primary font-medium transition-colors">Termos de Uso</a>
+        <a href="#" class="hover:text-primary font-medium transition-colors">Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-home-bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur md:hidden" style="padding-bottom: env(safe-area-inset-bottom);">
+    <div class="mx-auto flex max-w-[1400px] items-center justify-between px-3 py-2">
+      <a href="index.html" data-nav-target="home" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1v-9.5z" />
+        </svg>
+        <span>Início</span>
+      </a>
+      <a href="categorias.html" data-nav-target="categories" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span>Categorias</span>
+      </a>
+      <a href="carrinho.html" data-nav-target="cart" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4" />
+          <circle cx="9" cy="19" r="1.5" />
+          <circle cx="17" cy="19" r="1.5" />
+        </svg>
+        <span>Carrinho</span>
+      </a>
+      <a href="favoritos.html" data-nav-target="favorites" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L9 7.06l-1.318-1.318a4.5 4.5 0 116.364 6.364l-6.364 6.364-6.364-6.364a4.5 4.5 0 010-6.364z" />
+        </svg>
+        <span>Favoritos</span>
+      </a>
+      <a href="conta.html" data-nav-target="account" class="flex flex-1 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-gray-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.121A3 3 0 016.5 16h11a3 3 0 011.379.121M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 8a6 6 0 10-12 0" />
+        </svg>
+        <span>Conta</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Application Initialization module -->
+  <script type="module">
+    import { loadProducts, filterProductsList, sortProductsByDistance } from './src/catalogo.js';
+    import { auth, db } from './src/firebase.js';
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const productsGrid = document.getElementById('products-grid');
+    const offersGrid = document.getElementById('offers-grid');
+    const skeletonLoader = document.getElementById('skeleton-loader');
+    const categoryFilters = document.querySelectorAll('.category-filter');
+    const noProductsMsg = document.getElementById('no-products-message');
+    const offersEmptyMsg = document.getElementById('offers-empty-message');
+    const userMenuContainer = document.getElementById('user-menu-container');
+    const searchInput = document.getElementById('search-input');
+    const searchInputMobile = document.getElementById('search-input-mobile');
+    const btnSearch = document.getElementById('btn-search');
+    const btnSearchMobile = document.getElementById('btn-search-mobile');
+    const productsCount = document.getElementById('products-count');
+    const locationBanner = document.getElementById('location-banner');
+    const activateLocationButton = document.getElementById('activate-location-button');
+    const dismissLocationBanner = document.getElementById('dismiss-location-banner');
+    const provinceFilter = document.getElementById('province-filter');
+    const priceFilter = document.getElementById('price-filter');
+    const ratingFilter = document.getElementById('rating-filter');
+    const salesFilter = document.getElementById('sales-filter');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+    const closeMobileDrawerButton = document.getElementById('close-mobile-drawer');
+    const drawerUserName = document.getElementById('drawer-user-name');
+    const menuToggleButton = document.getElementById('menu-toggle-button');
+    const favoritesTrigger = document.getElementById('favorites-trigger');
+    const cartTrigger = document.getElementById('cart-trigger');
+    const favoritesCount = document.getElementById('favorites-count');
+    const cartCount = document.getElementById('cart-count');
+    const sheetOverlay = document.getElementById('sheet-overlay');
+    const sheetPanel = document.getElementById('sheet-panel');
+    const sheetBody = document.getElementById('sheet-body');
+    const sheetTitle = document.getElementById('sheet-title');
+    const closeSheetButton = document.getElementById('close-sheet');
+    const bestSellersList = document.getElementById('best-sellers-list');
+    const searchSuggestionsDesktop = document.getElementById('search-suggestions-desktop');
+    const searchSuggestionsMobile = document.getElementById('search-suggestions-mobile');
+    const bottomNavButtons = document.querySelectorAll('[data-nav-target]');
+
+    let allLoadedProducts = [];
+    let userLocation = null;
+    let currentUserRoles = [];
+    let currentQuickView = 'all';
+    let favorites = [];
+    let cartItems = [];
+
+    function updateActiveNav(target) {
+      bottomNavButtons.forEach(btn => {
+        const isActive = btn.dataset.navTarget === target;
+        btn.classList.toggle('text-primary', isActive);
+        btn.classList.toggle('font-bold', isActive);
+        btn.classList.toggle('bg-violet-50', isActive);
+        btn.classList.toggle('text-gray-600', !isActive);
+      });
+    }
+
+    function renderFavoritesSheet() {
+      const selected = allLoadedProducts.filter(product => favorites.includes(String(product.id)));
+      const content = selected.length === 0
+        ? '<div class="rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">Ainda não adicionou favoritos.</div>'
+        : selected.map(product => `
+          <div class="mb-2 flex items-center justify-between rounded-2xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm">
+            <span class="font-semibold text-gray-700">${product.nome}</span>
+            <a href="produto.html?id=${product.id}" class="text-xs font-semibold text-primary">Abrir</a>
+          </div>
+        `).join('');
+      showSheet('Favoritos', content);
+    }
+
+    function renderCartSheet() {
+      const content = cartItems.length === 0
+        ? '<div class="rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">O carrinho está vazio. Adicione produtos para continuar.</div>'
+        : cartItems.map(item => `
+          <div class="mb-2 flex items-center justify-between rounded-2xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm">
+            <div>
+              <p class="font-semibold text-gray-700">${item.product?.nome || 'Produto'}</p>
+              <p class="text-xs text-gray-500">Quantidade: ${item.quantity}</p>
+            </div>
+            <a href="produto.html?id=${item.id}" class="text-xs font-semibold text-primary">Ver</a>
+          </div>
+        `).join('');
+      showSheet('Carrinho', content);
+    }
+
+    function openMobileDrawer() {
+      if (!mobileDrawer || !mobileDrawerOverlay) return;
+      mobileDrawer.classList.remove('-translate-x-full');
+      mobileDrawerOverlay.classList.remove('hidden');
+      document.body.classList.add('drawer-open');
+    }
+
+    function closeMobileDrawerPanel() {
+      if (!mobileDrawer || !mobileDrawerOverlay) return;
+      mobileDrawer.classList.add('-translate-x-full');
+      mobileDrawerOverlay.classList.add('hidden');
+      document.body.classList.remove('drawer-open');
+    }
+
+    function showSheet(title, contentHtml) {
+      if (!sheetOverlay || !sheetPanel || !sheetBody || !sheetTitle) return;
+      sheetTitle.textContent = title;
+      sheetBody.innerHTML = contentHtml;
+      sheetOverlay.classList.remove('hidden');
+      sheetPanel.classList.remove('translate-y-full');
+      document.body.classList.add('drawer-open');
+    }
+
+    function closeSheet() {
+      if (!sheetOverlay || !sheetPanel) return;
+      sheetOverlay.classList.add('hidden');
+      sheetPanel.classList.add('translate-y-full');
+      document.body.classList.remove('drawer-open');
+    }
+
+    function setCartCount() {
+      const totalQuantity = cartItems.reduce((total, item) => total + (item.quantity || 1), 0);
+      const cartCountMobile = document.getElementById('cart-count-mobile');
+      if (cartCount) {
+        cartCount.textContent = totalQuantity;
+        cartCount.classList.toggle('hidden', totalQuantity === 0);
+      }
+      if (cartCountMobile) {
+        cartCountMobile.textContent = totalQuantity;
+        cartCountMobile.classList.toggle('hidden', totalQuantity === 0);
+      }
+    }
+
+    const headerLocationSelect = document.getElementById('header-location-select');
+    if (headerLocationSelect && provinceFilter) {
+      headerLocationSelect.addEventListener('change', (e) => {
+        provinceFilter.value = e.target.value;
+        provinceFilter.dispatchEvent(new Event('change'));
+      });
+    }
+
+    function setFavoritesCount() {
+      if (favoritesCount) {
+        favoritesCount.textContent = favorites.length;
+        favoritesCount.classList.toggle('hidden', favorites.length === 0);
+      }
+    }
+
+    function saveFavorites() {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('mozshop_favorites', JSON.stringify(favorites));
+      }
+    }
+
+    function loadFavorites() {
+      if (typeof localStorage === 'undefined') return;
+      try {
+        const stored = localStorage.getItem('mozshop_favorites');
+        if (stored) {
+          favorites = JSON.parse(stored);
+        }
+      } catch (error) {
+        console.warn('Erro ao carregar favoritos:', error);
+      }
+    }
+
+    function saveCart() {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('mozshop_cart', JSON.stringify(cartItems));
+      }
+    }
+
+    function loadCart() {
+      if (typeof localStorage === 'undefined') return;
+      try {
+        const stored = localStorage.getItem('mozshop_cart');
+        if (stored) {
+          cartItems = JSON.parse(stored);
+        }
+      } catch (error) {
+        console.warn('Erro ao carregar carrinho:', error);
+      }
+    }
+
+    function toggleFavorite(productId) {
+      if (!auth.currentUser) {
+        window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+        return;
+      }
+
+      const normalizedId = String(productId);
+      const exists = favorites.includes(normalizedId);
+      if (exists) {
+        favorites = favorites.filter(id => id !== normalizedId);
+      } else {
+        favorites.push(normalizedId);
+      }
+      saveFavorites();
+      setFavoritesCount();
+      renderProducts(getVisibleProducts(allLoadedProducts));
+      renderOffers(getOfferProducts(allLoadedProducts));
+    }
+
+    function addToCart(product) {
+      const existing = cartItems.find(item => item.id === product.id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cartItems.push({ id: product.id, quantity: 1, product });
+      }
+      saveCart();
+      setCartCount();
+      showSheet('Carrinho', `
+        <div class="space-y-3">
+          <p class="text-sm text-gray-600">Produto adicionado ao carrinho.</p>
+          <div class="rounded-2xl border border-gray-200 bg-gray-50 p-3 text-sm font-semibold text-gray-700">${product.nome}</div>
+          <button id="go-cart" class="w-full rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-white">Ver carrinho</button>
+        </div>
+      `);
+      setTimeout(() => {
+        const goCartBtn = document.getElementById('go-cart');
+        if (goCartBtn) {
+          goCartBtn.addEventListener('click', () => {
+            closeSheet();
+            window.location.href = 'carrinho.html';
+          });
+        }
+      }, 0);
+    }
+
+    function renderSuggestions(query, container) {
+      if (!container) return;
+      const normalized = query.trim().toLowerCase();
+      if (!normalized) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        return;
+      }
+
+      const matches = allLoadedProducts.filter(product => {
+        const haystack = [product.nome, product.descricao, product.categoria, product.marca].filter(Boolean).join(' ').toLowerCase();
+        return haystack.includes(normalized);
+      }).slice(0, 6);
+
+      if (matches.length === 0) {
+        container.innerHTML = '<div class="px-3 py-3 text-sm text-gray-500">Nenhuma sugestão encontrada</div>';
+        container.classList.remove('hidden');
+        return;
+      }
+
+      container.innerHTML = matches.map(product => `
+        <button type="button" class="flex w-full items-center justify-between px-3 py-2.5 text-left text-sm text-gray-700 hover:bg-violet-50" data-suggestion-id="${product.id}">
+          <span>${product.nome}</span>
+          <span class="text-xs text-gray-400">${product.categoria || 'Produto'}</span>
+        </button>
+      `).join('');
+      container.querySelectorAll('[data-suggestion-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.location.href = `produto.html?id=${btn.dataset.suggestionId}`;
+        });
+      });
+      container.classList.remove('hidden');
+    }
+
+    const renderAuthHeader = (name, dropdownItems) => {
+      userMenuContainer.innerHTML = `
+        <div class="relative group">
+          <button class="inline-flex items-center gap-1.5 bg-transparent hover:bg-white/10 text-white font-semibold text-xs py-1.5 px-2.5 rounded-xl transition-all duration-200 cursor-pointer outline-none">
+            <div class="h-7 w-7 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-xs shadow-sm">
+              ${name.charAt(0).toUpperCase()}
+            </div>
+            <span class="hidden sm:inline font-bold text-xs">Olá, ${name.split(' ')[0]}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <!-- Dropdown Menu -->
+          <div class="absolute right-0 mt-1 w-48 bg-white border border-gray-200 rounded-2xl shadow-xl py-1.5 hidden group-hover:block z-50">
+            ${dropdownItems}
+          </div>
+        </div>
+      `;
+      const logoutBtn = document.getElementById('btn-logout-header');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          await signOut(auth);
+          window.location.reload();
+        });
+      }
+    }
+
+    // Renders the hero banner CTA button depending on auth state
+    function updateHeroCTA(isAuth, roles = []) {
+      const heroCtaArea = document.getElementById('hero-cta-area');
+      if (!heroCtaArea) return;
+
+      if (isAuth) {
+        const accountLink = roles.includes('vendedor') ? 'painel-vendedor.html' : 'conta.html';
+        const accountText = roles.includes('vendedor') ? 'Meu Painel' : 'Minha Conta';
+        heroCtaArea.innerHTML = `
+          <a href="#products-grid" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-primary shadow-md transition-all hover:bg-violet-50">
+            Explorar Produtos
+          </a>
+          <a href="${accountLink}" class="inline-flex items-center gap-1.5 rounded-xl bg-secondary px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition-all hover:bg-amber-600">
+            ${accountText}
+          </a>
+          <a href="conta.html" class="inline-flex items-center gap-1.5 rounded-xl border border-white/50 bg-white/10 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm transition-all hover:bg-white/20">
+            Vender no MozShop
+          </a>
+        `;
+      } else {
+        heroCtaArea.innerHTML = `
+          <a href="#products-grid" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-primary shadow-md transition-all hover:bg-violet-50">
+            Explorar Produtos
+          </a>
+          <a href="conta.html" class="inline-flex items-center gap-1.5 rounded-xl bg-secondary px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition-all hover:bg-amber-600">
+            Vender no MozShop
+          </a>
+        `;
+      }
+    }
+
+    // Manage Auth state for header dropdown & hero banner CTA
+    onAuthStateChanged(auth, async (user) => {
+      console.log('[MozShop] onAuthStateChanged fired. User:', user ? user.email : null);
+      if (user) {
+        // 1. Immediately show authenticated header using email as fallback name
+        const fallbackName = user.displayName || user.email || 'Utilizador';
+        const baseDropdown = `
+          <a href="conta.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-violet-50 font-medium transition-colors">Minha Conta</a>
+          <button id="btn-logout-header" class="w-full text-left block px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 font-semibold transition-colors border-t border-gray-100 cursor-pointer">Sair</button>
+        `;
+        renderAuthHeader(fallbackName, baseDropdown);
+        updateHeroCTA(true, []);
+
+        // 2. Then enrich with Firestore data (name, roles)
+        try {
+          const userDoc = await getDoc(doc(db, 'utilizadores', user.uid));
+          let name = fallbackName;
+          let roles = [];
+          let isAdmin = false;
+          
+          if (userDoc.exists()) {
+            const data = userDoc.data();
+            name = data.nome || name;
+            roles = data.papeis || [];
+            isAdmin = data.isAdmin || false;
+          }
+
+          currentUserRoles = roles;
+          
+          let dropdownItems = `
+            <a href="conta.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-violet-50 font-medium transition-colors">Minha Conta</a>
+          `;
+          
+          if (roles.includes('vendedor')) {
+            dropdownItems += `
+              <a href="painel-vendedor.html" class="block px-4 py-2.5 text-xs text-primary font-semibold hover:bg-violet-50 transition-colors border-t border-gray-100">Painel de Vendedor</a>
+            `;
+          }
+          if (roles.includes('afiliado')) {
+            dropdownItems += `
+              <a href="painel-afiliado.html" class="block px-4 py-2.5 text-xs text-amber-600 font-semibold hover:bg-amber-50 transition-colors border-t border-gray-100">Painel de Afiliado</a>
+            `;
+          }
+          if (isAdmin) {
+            dropdownItems += `
+              <a href="admin.html" class="block px-4 py-2.5 text-xs text-purple-700 font-semibold hover:bg-purple-50 transition-colors border-t border-gray-100">Painel Admin</a>
+            `;
+          }
+          
+          dropdownItems += `
+            <button id="btn-logout-header" class="w-full text-left block px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 font-semibold transition-colors border-t border-gray-100 cursor-pointer">Sair</button>
+          `;
+
+          // Re-render header & hero CTA with full data
+          renderAuthHeader(name, dropdownItems);
+          updateHeroCTA(true, roles);
+        } catch (e) {
+          console.error('[MozShop] Erro ao ler dados do utilizador no Firestore:', e);
+        }
+      } else {
+        currentUserRoles = [];
+        const currentPage = encodeURIComponent(window.location.href);
+        userMenuContainer.innerHTML = `
+          <a href="login.html?redirect=${currentPage}" id="btn-login-header" class="inline-flex items-center gap-1.5 bg-secondary text-white font-extrabold text-xs tracking-wider uppercase px-3.5 py-2 rounded-xl shadow-md hover:bg-amber-600 transition-all duration-300">
+            Entrar / Registar
+          </a>
+        `;
+        updateHeroCTA(false);
+      }
+    });
+
+    // Decimal number formatting for MZN currency
+    function formatPrice(price) {
+      return new Intl.NumberFormat('pt-MZ', { style: 'decimal', minimumFractionDigits: 0 }).format(price) + ' MZN';
+    }
+
+    // Handles commission calculation: comissaoAfiliado is stored as a percentage (0-100)
+    function normalizeCommission(value) {
+      const numericValue = Number(value);
+      if (!Number.isFinite(numericValue) || numericValue < 0) {
+        return 0;
+      }
+      return Math.min(100, numericValue);
+    }
+
+    function calculateEarnings(price, comissao) {
+      const safePrice = Number(price) || 0;
+      const percentage = normalizeCommission(comissao);
+      const earnings = Math.round((safePrice * percentage) / 100);
+      return { percentage, earnings };
+    }
+
+    // Renders the product cards inside a specific grid
+    async function renderProductSection(products, container, emptyState, countElement = null) {
+      container.innerHTML = '';
+
+      if (countElement) {
+        countElement.textContent = `${products.length} produto(s) encontrado(s)`;
+      }
+
+      if (products.length === 0) {
+        if (emptyState) {
+          emptyState.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (emptyState) {
+        emptyState.classList.add('hidden');
+      }
+
+      const cards = await Promise.all(products.map(async (product) => {
+        const card = document.createElement('a');
+        card.href = `produto.html?id=${product.id}`;
+        card.id = `product-card-${product.id}`;
+        card.className = 'mobile-home-product-card group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-lg';
+
+        let imgHtml = '';
+        if (product.fotos && product.fotos.length > 0) {
+          imgHtml = `<img src="${product.fotos[0]}" alt="${product.nome}" class="h-24 w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 sm:h-32">`;
+        } else {
+          imgHtml = `
+            <div class="flex h-24 w-full flex-col items-center justify-center bg-gradient-to-br from-violet-100 via-amber-50 to-purple-100 text-primary/60 transition-all group-hover:brightness-95 sm:h-32">
+              <svg xmlns="http://www.w3.org/2000/svg" class="mb-1 h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-primary/70">Sem Foto</span>
+            </div>
+          `;
+        }
+
+        const locationStr = [product.cidade, product.provincia].filter(Boolean).join(', ') || 'Moçambique';
+        const safeName = String(product.nome || 'Produto').replace(/"/g, '&quot;');
+        
+        const isFavorite = favorites.includes(String(product.id));
+        const favoriteBadge = `
+          <button type="button" data-action="favorite" data-product-id="${product.id}" class="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-gray-600 shadow-md backdrop-blur-xs transition-transform duration-200 hover:scale-110 hover:text-primary ${isFavorite ? 'text-red-500 bg-white font-bold' : ''}" aria-label="Favorito">
+            ${isFavorite ? '♥' : '♡'}
+          </button>
+        `;
+
+        const hasPromotionalPrice = (Number(product.precoPromocional) > 0 && Number(product.precoPromocional) < Number(product.preco)) || (Number(product.precoAnterior) > Number(product.preco));
+        const originalPrice = Number(product.precoAnterior) || Number(product.preco);
+        const currentPrice = hasPromotionalPrice ? (Number(product.precoPromocional) || Number(product.preco)) : Number(product.preco);
+        const discountPercent = hasPromotionalPrice ? Math.round((1 - (currentPrice / originalPrice)) * 100) : 0;
+        
+        const discountBadge = (hasPromotionalPrice && discountPercent > 0) ? `
+          <span class="absolute left-2 top-2 z-10 rounded-lg bg-secondary px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white shadow-md">
+            -${discountPercent}%
+          </span>
+        ` : '';
+
+        const oldPriceHtml = hasPromotionalPrice ? `<span class="text-[11px] font-medium text-gray-400 line-through">${formatPrice(originalPrice)}</span>` : '';
+        const priceHtml = `<span class="card-price text-sm font-black leading-none text-primary sm:text-base">${formatPrice(currentPrice)}</span>`;
+        const ratingHtml = Number(product.avaliacaoMedia) > 0 ? `<div class="flex items-center gap-1 text-[11px] font-semibold text-amber-500"><span>★</span>${Number(product.avaliacaoMedia).toFixed(1)}${Number(product.totalAvaliacoes) > 0 ? ` <span class="text-gray-400 font-normal">(${Number(product.totalAvaliacoes)})</span>` : ''}</div>` : '';
+        const salesHtml = Number(product.totalVendas || product.vendas) > 0 ? `<div class="text-[10px] font-semibold text-gray-400">${Number(product.totalVendas || product.vendas)} vendidos</div>` : '';
+
+        let storeName = 'Loja MozShop';
+        if (product.lojaId) {
+          try {
+            const lojaDoc = await getDoc(doc(db, 'lojas', product.lojaId));
+            if (lojaDoc.exists()) {
+              storeName = lojaDoc.data().nome || 'Loja MozShop';
+            }
+          } catch (error) {
+            console.warn('Erro ao carregar loja do produto:', error);
+          }
+        }
+
+        card.innerHTML = `
+          <div class="media-frame relative overflow-hidden bg-violet-50">
+            ${discountBadge}
+            ${favoriteBadge}
+            ${imgHtml}
+          </div>
+          <div class="flex flex-1 flex-col p-2.5">
+            <div class="mb-1 flex items-center justify-between gap-1">
+              <p class="truncate text-[10px] font-semibold uppercase tracking-wider text-gray-400">${storeName}</p>
+              ${ratingHtml}
+            </div>
+            <h3 class="card-title mb-2 line-clamp-2 font-heading text-[12px] font-bold leading-snug text-gray-800 transition-colors group-hover:text-primary">
+              ${safeName}
+            </h3>
+            <div class="mt-auto flex flex-col gap-1 border-t border-gray-100 pt-2">
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                ${priceHtml}
+                ${oldPriceHtml}
+              </div>
+              <div class="flex items-center justify-between gap-1 mt-1 text-[11px] font-semibold text-gray-500">
+                <span class="truncate">📍 ${locationStr}</span>
+                <button type="button" data-action="cart" data-product-id="${product.id}" class="rounded-lg border border-gray-200 bg-gray-50 p-1 text-gray-600 transition-colors hover:border-primary hover:bg-violet-50 hover:text-primary shrink-0" title="Adicionar ao carrinho">🛒</button>
+              </div>
+            </div>
+          </div>
+        `;
+        return card;
+      }));
+
+      cards.forEach(card => {
+        container.appendChild(card);
+        card.querySelectorAll('[data-action]').forEach(button => {
+          button.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const productId = button.dataset.productId;
+            const product = products.find(item => String(item.id) === String(productId));
+            if (!product) return;
+            if (button.dataset.action === 'favorite') {
+              toggleFavorite(product.id);
+            } else {
+              addToCart(product);
+            }
+          });
+        });
+      });
+    }
+
+    async function renderProducts(products) {
+      await renderProductSection(products, productsGrid, noProductsMsg, productsCount);
+    }
+
+    async function renderOffers(products) {
+      const offerCandidates = products.filter(product => product.desconto || product.precoAnterior || product.promocao || product.destaque);
+      const offersToShow = offerCandidates.length > 0 ? offerCandidates.slice(0, 6) : products.slice(0, 6);
+      await renderProductSection(offersToShow, offersGrid, offersEmptyMsg);
+    }
+
+    let currentCategory = 'todos';
+    let currentProvince = 'todas';
+    let currentPriceRange = 'todas';
+    let currentRatingMin = 'todas';
+    let currentSalesOnly = false;
+
+    function matchesPriceRange(product) {
+      const price = Number(product.preco) || 0;
+      switch (currentPriceRange) {
+        case 'ate500': return price <= 500;
+        case '500-1000': return price > 500 && price <= 1000;
+        case '1000-5000': return price > 1000 && price <= 5000;
+        case '5000+': return price > 5000;
+        default: return true;
+      }
+    }
+
+    function matchesRating(product) {
+      const rating = Number(product.avaliacao);
+      if (currentRatingMin === 'todas') return true;
+      return Number.isFinite(rating) && rating >= Number(currentRatingMin);
+    }
+
+    function getVisibleProducts(products) {
+      const filtered = filterProductsList(products, currentCategory, currentProvince).filter(product => matchesPriceRange(product) && matchesRating(product));
+      const withSales = currentSalesOnly ? filtered.filter(product => Number(product.vendas) > 0) : filtered;
+      const sorted = currentSalesOnly ? [...withSales].sort((a, b) => Number(b.vendas || 0) - Number(a.vendas || 0)) : withSales;
+      return sortProductsByDistance(sorted, userLocation);
+    }
+
+    function getOfferProducts(products) {
+      const visible = getVisibleProducts(products);
+      const offerCandidates = visible.filter(product => product.desconto || product.precoAnterior || product.promocao || product.destaque);
+      return offerCandidates.length > 0 ? offerCandidates.slice(0, 6) : visible.slice(0, 6);
+    }
+
+    async function applyCatalogFilters() {
+      await renderProducts(getVisibleProducts(allLoadedProducts));
+      await renderOffers(getOfferProducts(allLoadedProducts));
+    }
+
+    // Handles category selection
+    function handleFilterClick(event) {
+      const activeBtn = event.currentTarget;
+      const isSidebarButton = activeBtn.classList.contains('w-full');
+
+      categoryFilters.forEach(btn => {
+        if (isSidebarButton) {
+          btn.className = 'category-filter flex w-full items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-left text-sm font-semibold text-gray-700 outline-none transition-all hover:border-violet-200 hover:text-primary';
+          btn.classList.remove('active');
+          const icon = btn.querySelector('span');
+          if (icon) {
+            icon.className = 'flex h-8 w-8 items-center justify-center rounded-lg bg-violet-50 text-primary';
+          }
+        } else {
+          btn.className = 'category-filter group flex min-w-[92px] flex-col items-center gap-2 rounded-2xl border border-violet-100 bg-violet-50/70 p-2.5 text-center shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md outline-none';
+          btn.classList.remove('active');
+          const iconContainer = btn.querySelector('div');
+          const label = btn.querySelector('span');
+          if (iconContainer) {
+            iconContainer.className = 'flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-primary shadow-sm transition-all';
+          }
+          if (label) {
+            label.className = 'text-[11px] font-bold text-gray-700';
+          }
+        }
+      });
+
+      if (isSidebarButton) {
+        activeBtn.className = 'category-filter active flex w-full items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-left text-sm font-semibold text-primary outline-none transition-all hover:bg-violet-100';
+        activeBtn.classList.add('active');
+        const icon = activeBtn.querySelector('span');
+        if (icon) {
+          icon.className = 'flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white';
+        }
+      } else {
+        activeBtn.className = 'category-filter active group flex min-w-[92px] flex-col items-center gap-2 rounded-2xl border border-primary bg-white p-2.5 text-center shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md outline-none';
+        activeBtn.classList.add('active');
+        const iconContainer = activeBtn.querySelector('div');
+        const label = activeBtn.querySelector('span');
+        if (iconContainer) {
+          iconContainer.className = 'flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white shadow-sm transition-all';
+        }
+        if (label) {
+          label.className = 'text-[11px] font-extrabold text-primary';
+        }
+      }
+
+      currentCategory = activeBtn.dataset.category;
+      applyCatalogFilters();
+    }
+
+    function requestUserLocation() {
+      return new Promise(resolve => {
+        if (!navigator.geolocation) {
+          if (locationBanner) locationBanner.classList.add('hidden');
+          resolve(null);
+          return;
+        }
+
+        if (locationBanner) locationBanner.classList.remove('hidden');
+
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            userLocation = {
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude
+            };
+            if (locationBanner) locationBanner.classList.add('hidden');
+            applyCatalogFilters();
+            resolve(userLocation);
+          },
+          () => {
+            resolve(null);
+          },
+          { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+        );
+      });
+    }
+
+    function renderBestSellers(products = allLoadedProducts) {
+      const bestSellersSection = document.getElementById('best-sellers-grid');
+      if (!bestSellersList || !bestSellersSection) return;
+
+      // Filter only products with sales > 0
+      const withSales = products.filter(p => Number(p.vendas || p.totalVendas || 0) > 0);
+
+      if (withSales.length === 0) {
+        bestSellersSection.classList.add('hidden');
+        return;
+      }
+
+      bestSellersSection.classList.remove('hidden');
+
+      const best = [...withSales]
+        .sort((a, b) => Number(b.vendas || b.totalVendas || 0) - Number(a.vendas || a.totalVendas || 0))
+        .slice(0, 5);
+
+      bestSellersList.innerHTML = best.map(product => {
+        const safeName = String(product.nome || 'Produto').replace(/"/g, '&quot;');
+        const salesCount = Number(product.vendas || product.totalVendas || 0);
+        const hasPromo = Number(product.precoPromocional) > 0 && Number(product.precoPromocional) < Number(product.preco);
+        const priceVal = hasPromo ? product.precoPromocional : product.preco;
+        const priceText = formatPrice(priceVal);
+
+        const imgHtml = (product.fotos && product.fotos.length > 0)
+          ? `<img src="${product.fotos[0]}" alt="${safeName}" class="h-11 w-11 rounded-xl object-cover flex-shrink-0 border border-gray-100 shadow-xs">`
+          : `<div class="flex h-11 w-11 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-violet-100 via-amber-50 to-purple-100 text-primary/60 flex-shrink-0 shadow-xs">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>`;
+
+        return `
+          <a href="produto.html?id=${product.id}" class="group flex items-center gap-2.5 rounded-2xl border border-gray-200 bg-white p-2 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md">
+            ${imgHtml}
+            <div class="flex-1 min-w-0">
+              <p class="truncate font-heading text-xs font-extrabold text-gray-900 group-hover:text-primary transition-colors">${safeName}</p>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="text-xs font-black text-primary">${priceText}</span>
+                <span class="text-[10px] font-semibold text-gray-400">• ${salesCount} vend.</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center rounded-xl bg-violet-50 px-2.5 py-1.5 text-[11px] font-extrabold text-primary border border-violet-100 shadow-2xs transition-all group-hover:bg-primary group-hover:text-white flex-shrink-0">
+              Ver
+            </span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function syncSearchInputs(sourceInput) {
+      const value = sourceInput.value;
+      if (searchInput && searchInput !== sourceInput) {
+        searchInput.value = value;
+      }
+      if (searchInputMobile && searchInputMobile !== sourceInput) {
+        searchInputMobile.value = value;
+      }
+    }
+
+    // Search function
+    function performSearch() {
+      const activeInput = searchInput && searchInput.value ? searchInput : searchInputMobile;
+      const query = (activeInput?.value || '').trim().toLowerCase();
+      let searched = allLoadedProducts;
+
+      if (query) {
+        searched = allLoadedProducts.filter(p => {
+          const name = String(p.nome || '').toLowerCase();
+          const description = String(p.descricao || '').toLowerCase();
+          const category = String(p.categoria || '').toLowerCase();
+          return name.includes(query) || description.includes(query) || category.includes(query);
+        });
+      }
+
+      renderProducts(getVisibleProducts(searched));
+      renderOffers(getOfferProducts(searched));
+    }
+
+    // Initialize Page load
+    async function init() {
+      try {
+        categoryFilters.forEach(btn => {
+          btn.addEventListener('click', handleFilterClick);
+        });
+
+        if (provinceFilter) {
+          provinceFilter.addEventListener('change', (e) => {
+            currentProvince = e.target.value;
+            applyCatalogFilters();
+          });
+        }
+
+        if (priceFilter) {
+          priceFilter.addEventListener('change', (e) => {
+            currentPriceRange = e.target.value;
+            applyCatalogFilters();
+          });
+        }
+
+        if (ratingFilter) {
+          ratingFilter.addEventListener('change', (e) => {
+            currentRatingMin = e.target.value;
+            applyCatalogFilters();
+          });
+        }
+
+        if (salesFilter) {
+          salesFilter.addEventListener('click', () => {
+            currentSalesOnly = !currentSalesOnly;
+            salesFilter.className = currentSalesOnly
+              ? 'rounded-full border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-semibold text-primary shadow-sm transition-all'
+              : 'rounded-full border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-600 shadow-sm transition-all hover:border-violet-200 hover:text-primary';
+            applyCatalogFilters();
+          });
+        }
+
+        if (menuToggleButton) {
+          menuToggleButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            openMobileDrawer();
+          });
+        }
+
+        if (closeMobileDrawerButton) {
+          closeMobileDrawerButton.addEventListener('click', closeMobileDrawerPanel);
+        }
+
+        if (mobileDrawerOverlay) {
+          mobileDrawerOverlay.addEventListener('click', closeMobileDrawerPanel);
+        }
+
+        document.querySelectorAll('.drawer-link').forEach(link => {
+          link.addEventListener('click', closeMobileDrawerPanel);
+        });
+
+        if (favoritesTrigger) {
+          favoritesTrigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            window.location.href = 'favoritos.html';
+          });
+        }
+
+        if (cartTrigger) {
+          cartTrigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            window.location.href = 'carrinho.html';
+          });
+        }
+
+        if (closeSheetButton) {
+          closeSheetButton.addEventListener('click', closeSheet);
+        }
+
+        if (sheetOverlay) {
+          sheetOverlay.addEventListener('click', closeSheet);
+        }
+
+        bottomNavButtons.forEach(btn => {
+          btn.addEventListener('click', (event) => {
+            const target = btn.dataset.navTarget;
+            updateActiveNav(target);
+            if (target === 'categories') {
+              event.preventDefault();
+              window.location.href = 'categorias.html';
+            } else if (target === 'favorites') {
+              event.preventDefault();
+              window.location.href = 'favoritos.html';
+            } else if (target === 'cart') {
+              event.preventDefault();
+              window.location.href = 'carrinho.html';
+            } else if (target === 'account') {
+              event.preventDefault();
+              window.location.href = 'conta.html';
+            }
+          });
+        });
+
+        if (activateLocationButton) {
+          activateLocationButton.addEventListener('click', () => {
+            requestUserLocation();
+          });
+        }
+
+        if (dismissLocationBanner) {
+          dismissLocationBanner.addEventListener('click', () => {
+            if (locationBanner) locationBanner.classList.add('hidden');
+          });
+        }
+
+        if (btnSearch) {
+          btnSearch.addEventListener('click', () => {
+            syncSearchInputs(searchInput);
+            performSearch();
+          });
+        }
+
+        if (btnSearchMobile) {
+          btnSearchMobile.addEventListener('click', () => {
+            syncSearchInputs(searchInputMobile);
+            performSearch();
+          });
+        }
+
+        [searchInput, searchInputMobile].filter(Boolean).forEach(input => {
+          input.addEventListener('input', () => syncSearchInputs(input));
+          input.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+              syncSearchInputs(input);
+              performSearch();
+            }
+          });
+        });
+
+        loadFavorites();
+        loadCart();
+        setFavoritesCount();
+        setCartCount();
+
+        allLoadedProducts = await loadProducts();
+        
+        // Hide loader & show grids
+        skeletonLoader.classList.add('hidden');
+        productsGrid.classList.remove('hidden');
+        offersGrid.classList.remove('hidden');
+        
+        renderBestSellers(allLoadedProducts);
+        await renderProducts(getVisibleProducts(allLoadedProducts));
+        await renderOffers(getOfferProducts(allLoadedProducts));
+        requestUserLocation();
+      } catch (error) {
+        console.error("Init failure:", error);
+        skeletonLoader.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-white rounded-2xl border border-gray-200">
+            <div class="p-3 bg-red-50 rounded-full text-red-500 mb-2 inline-block">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-gray-800 text-sm mb-1">Erro ao carregar catálogo</h3>
+            <p class="text-xs text-gray-500">Por favor, verifique a sua ligação e tente novamente.</p>
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
+

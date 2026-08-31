@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Vendedor - MozShop</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C3AED',
+            secondary: '#F59E0B',
+            background: '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAFA;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Manrope', sans-serif;
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen flex flex-col antialiased">
+
+  <!-- Main Protection Loader -->
+  <div id="vendedor-loader" class="fixed inset-0 z-[60] flex items-center justify-center bg-white/95 backdrop-blur-sm">
+    <div class="text-center">
+      <div class="h-12 w-12 bg-primary/20 rounded-full border-4 border-primary border-t-transparent animate-spin mx-auto mb-4"></div>
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <div class="h-8 w-8 rounded-xl bg-primary text-white flex items-center justify-center font-heading font-black text-lg shadow-md">M</div>
+        <span class="font-heading font-extrabold text-lg text-gray-900">Moz<span class="text-primary">Shop</span></span>
+      </div>
+      <p class="text-sm text-gray-500 font-semibold">A preparar o painel do vendedor...</p>
+    </div>
+  </div>
+
+  <!-- Header (Solid Purple Shopee-style) -->
+  <header class="bg-primary text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 group" id="nav-logo">
+        <div class="h-9 w-9 rounded-xl bg-white text-primary flex items-center justify-center font-heading font-black text-xl shadow-md group-hover:scale-105 transition-transform duration-300">
+          M
+        </div>
+        <span class="font-heading font-extrabold text-xl tracking-tight text-white">
+          Moz<span class="text-secondary">Shop</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-4">
+        <div class="relative" id="user-menu-container">
+          <!-- Will load dynamically -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Area -->
+  <main id="main-dashboard" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+    <div id="seller-incomplete-state" class="hidden rounded-[28px] border border-amber-200 bg-amber-50 shadow-md p-8 text-center">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-3xl bg-amber-100 text-amber-800 text-2xl font-black">!</div>
+      <h2 class="font-heading text-2xl font-extrabold text-gray-900 mb-2">A tua conta de vendedor está incompleta.</h2>
+      <p class="mx-auto max-w-xl text-sm text-gray-700 mb-6">Cria a tua loja primeiro para poderes publicar produtos e ver o teu painel de vendedor.</p>
+      <a href="conta.html" class="inline-flex items-center justify-center rounded-3xl bg-primary px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-violet-700 transition-colors">Criar loja em falta</a>
+    </div>
+    <div class="rounded-[28px] border border-gray-200 bg-white shadow-xl overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-[280px,minmax(0,1fr)]">
+
+        <!-- Sidebar -->
+        <aside class="bg-[#3A0C7A] text-white min-h-[520px]">
+          <div class="p-5 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div id="sidebar-store-logo" class="h-12 w-12 rounded-2xl bg-white text-primary flex items-center justify-center font-heading font-black text-lg shadow-md overflow-hidden"></div>
+              <div>
+                <div id="sidebar-store-name" class="font-heading font-extrabold text-base">A minha loja</div>
+                <div class="text-[10px] uppercase tracking-wider text-violet-200">Seller Centre</div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="p-4 space-y-2">
+            <button data-section="overview" class="sidebar-link w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-bold transition-all duration-200 bg-white/10 text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12l8-8 8 8M6 10v10h12V10" /></svg>
+              <span>Visão Geral</span>
+            </button>
+            <button data-section="orders" class="sidebar-link w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-bold transition-all duration-200 text-violet-100 hover:bg-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4 8 4 8-4zM4 11l8 4 8-4M4 15l8 4 8-4" /></svg>
+              <span>Meus Pedidos</span>
+            </button>
+            <button data-section="products" class="sidebar-link w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-bold transition-all duration-200 text-violet-100 hover:bg-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h10v10H7z" /><path stroke-linecap="round" stroke-linejoin="round" d="M7 7L4 4m13 0l3 3M7 17l-3 3m13-3l3 3" /></svg>
+              <span>Meus Produtos</span>
+            </button>
+            <button data-section="store" class="sidebar-link w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-bold transition-all duration-200 text-violet-100 hover:bg-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V8l7-4 7 4v13" /></svg>
+              <span>A Minha Loja</span>
+            </button>
+            <button data-section="finance" class="sidebar-link w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-bold transition-all duration-200 text-violet-100 hover:bg-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.657 0 3 .895 3 2m-3-2V6m0 12v2m-5-8H4m16 0h-3" /></svg>
+              <span>Financeiro</span>
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="p-6 lg:p-8 bg-[#FAFAFA]">
+
+          <section id="section-overview" class="panel-section">
+            <div class="mb-6">
+              <h1 class="font-heading font-extrabold text-3xl text-gray-950 mb-1">Painel do Vendedor</h1>
+              <p class="text-sm text-gray-500">Gerencie a sua loja e publique novos produtos no catálogo</p>
+            </div>
+
+            <div id="loja-info-card" class="hidden mb-8 bg-white rounded-3xl border border-gray-200 shadow-md p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div id="loja-logo-wrap" class="h-14 w-14 rounded-2xl bg-primary text-white flex items-center justify-center font-heading font-black text-2xl shadow-md flex-shrink-0"></div>
+              <div class="flex-grow">
+                <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                  <h2 id="loja-nome-display" class="font-heading font-extrabold text-xl text-gray-900">-</h2>
+                  <span id="loja-status-badge" class="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full border">-</span>
+                </div>
+                <p id="loja-loc-display" class="text-xs text-gray-500">-</p>
+              </div>
+              <button type="button" data-section-target="store" class="flex-shrink-0 text-xs font-bold text-primary bg-violet-50 border border-violet-100 px-3.5 py-2 rounded-xl hover:bg-violet-100 transition-colors">Editar Loja</button>
+            </div>
+
+            <div class="mb-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+              <div class="bg-green-50/80 border border-green-100 rounded-3xl shadow-md p-4 ring-1 ring-white/60">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-green-100 text-green-700 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 3" /></svg>
+                  </span>
+                  <span class="text-[10px] font-bold text-green-700 bg-green-100 border border-green-200 px-2 py-1 rounded-full">Em catálogo</span>
+                </div>
+                <p class="text-[10px] font-bold text-green-800 uppercase tracking-wider mb-2">Produtos ativos</p>
+                <div id="dashboard-produtos-ativos" class="font-heading font-extrabold text-3xl text-green-700">0</div>
+              </div>
+              <div class="bg-amber-50/80 border border-amber-100 rounded-3xl shadow-md p-4 ring-1 ring-white/60">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  </span>
+                  <span class="text-[10px] font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2 py-1 rounded-full">A aguardar</span>
+                </div>
+                <p class="text-[10px] font-bold text-amber-800 uppercase tracking-wider mb-2">Produtos pendentes</p>
+                <div id="dashboard-produtos-pendentes" class="font-heading font-extrabold text-3xl text-amber-700">0</div>
+              </div>
+              <div class="bg-violet-50/80 border border-violet-100 rounded-3xl shadow-md p-4 ring-1 ring-white/60">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-violet-100 text-primary shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4 8 4 8-4zM4 11l8 4 8-4M4 15l8 4 8-4" /></svg>
+                  </span>
+                  <span class="text-[10px] font-bold text-primary bg-violet-100 border border-violet-200 px-2 py-1 rounded-full">Todos</span>
+                </div>
+                <p class="text-[10px] font-bold text-primary uppercase tracking-wider mb-2">Total de produtos</p>
+                <div id="dashboard-total-produtos" class="font-heading font-extrabold text-3xl text-primary">0</div>
+              </div>
+              <div class="bg-violet-50/80 border border-violet-100 rounded-3xl shadow-md p-4 ring-1 ring-white/60">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-violet-100 text-primary shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6h6zm0 0h6m-6 0a2 2 0 002 2h2a2 2 0 002-2m-6 0V9m6 10V9m0 0V5a2 2 0 00-2-2h-2a2 2 0 00-2 2v4" /></svg>
+                  </span>
+                  <span class="text-[10px] font-bold text-primary bg-violet-100 border border-violet-200 px-2 py-1 rounded-full">Pedidos</span>
+                </div>
+                <p class="text-[10px] font-bold text-primary uppercase tracking-wider mb-2">Vendas</p>
+                <div class="font-heading font-extrabold text-3xl text-primary">0 MZN</div>
+                <p class="text-[10px] text-gray-500 mt-1">Disponível após lançamento do checkout</p>
+              </div>
+              <div class="bg-amber-50/80 border border-amber-100 rounded-3xl shadow-md p-4 ring-1 ring-white/60">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.657 0 3 .895 3 2m-3-2V6m0 12v2m-5-8H4m16 0h-3" /></svg>
+                  </span>
+                  <span class="text-[10px] font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2 py-1 rounded-full">Receita</span>
+                </div>
+                <p class="text-[10px] font-bold text-amber-800 uppercase tracking-wider mb-2">Ganhos</p>
+                <div class="font-heading font-extrabold text-3xl text-amber-700">0 MZN</div>
+                <p class="text-[10px] text-gray-500 mt-1">Disponível após lançamento do checkout</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-md p-5">
+              <h2 class="font-heading font-extrabold text-xl text-gray-900 mb-4">Atalhos Rápidos</h2>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" data-section-target="products" class="inline-flex items-center gap-2 bg-secondary text-white font-heading font-extrabold text-[10px] uppercase tracking-wider px-4 py-2.5 rounded-xl hover:bg-amber-600 shadow-md shadow-amber-200 transition-all duration-300 cursor-pointer">Publicar Produto</button>
+                <button type="button" data-section-target="orders" class="inline-flex items-center gap-2 bg-primary text-white font-heading font-extrabold text-[10px] uppercase tracking-wider px-4 py-2.5 rounded-xl hover:bg-violet-700 shadow-md shadow-violet-200 transition-all duration-300 cursor-pointer">Ver Pedidos</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="section-orders" class="panel-section hidden">
+            <div class="mb-6">
+              <h1 class="font-heading font-extrabold text-3xl text-gray-950 mb-1">Meus Pedidos</h1>
+              <p class="text-sm text-gray-500">Acompanhe as vendas da sua loja assim que o checkout estiver ativo.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-md">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-600 border-collapse">
+                  <thead class="bg-violet-50 text-primary text-[10px] font-bold uppercase tracking-wider border-b border-violet-100">
+                    <tr>
+                      <th class="p-3 pl-4">Produto</th>
+                      <th class="p-3">Comprador</th>
+                      <th class="p-3">Valor</th>
+                      <th class="p-3">Entrega</th>
+                      <th class="p-3 text-center">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-list" class="divide-y divide-gray-100"></tbody>
+                </table>
+              </div>
+
+              <div id="orders-empty" class="hidden text-center py-12">
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-primary shadow-sm mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4 8 4 8-4zM4 11l8 4 8-4M4 15l8 4 8-4" /></svg>
+                </div>
+                <h3 class="font-heading font-extrabold text-lg text-gray-900 mb-1">Ainda não tens pedidos</h3>
+                <p class="text-sm text-gray-500">Assim que alguém comprar um produto teu, aparece aqui.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="section-products" class="panel-section hidden">
+            <div class="mb-6">
+              <h1 class="font-heading font-extrabold text-3xl text-gray-950 mb-1">Meus Produtos</h1>
+              <p class="text-sm text-gray-500">Publica, edita e controla o estado dos produtos da sua loja.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <div class="bg-violet-50/60 rounded-3xl border border-violet-100 p-6 sm:p-8 shadow-md h-fit">
+                <h2 class="font-heading font-bold text-xl text-gray-900 mb-6">Publicar Novo Produto</h2>
+                
+                <form id="product-form" class="space-y-4">
+                  <div class="flex items-center justify-between gap-3">
+                    <h2 id="product-form-title" class="font-heading font-bold text-xl text-gray-900">Publicar Novo Produto</h2>
+                    <span id="product-form-mode" class="text-[10px] font-bold uppercase tracking-wider text-primary bg-white border border-violet-200 px-2.5 py-1 rounded-full">Novo</span>
+                  </div>
+
+                  <div>
+                    <label for="prod-name" class="block text-[10px] font-bold text-primary uppercase tracking-wider mb-1.5">Nome do Produto</label>
+                    <input type="text" id="prod-name" required class="w-full bg-white/90 border border-violet-100 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200" placeholder="Ex: Camiseta Masculina Slim">
+                  </div>
+
+                  <div>
+                    <label for="prod-desc" class="block text-[10px] font-bold text-primary uppercase tracking-wider mb-1.5">Descrição</label>
+                    <textarea id="prod-desc" required rows="3" class="w-full bg-white/90 border border-violet-100 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200" placeholder="Detalhes do produto..."></textarea>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-4">
+                    <div>
+                      <label for="prod-price" class="block text-[10px] font-bold text-primary uppercase tracking-wider mb-1.5">Preço (MZN)</label>
+                      <input type="number" id="prod-price" required min="1" class="w-full bg-white/90 border border-violet-100 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200" placeholder="1500">
+                    </div>
+                    <div>
+                        <label for="prod-promotional-price" class="block text-[10px] font-bold text-primary uppercase tracking-wider mb-1.5">Preço promocional (opcional)</label>
+                        <input type="number" id="prod-promotional-price" min="1" class="w-full bg-white/90 border border-violet-100 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200" placeholder="1200">
+                      <label for="prod-category" class="block text-[10px] font-bold text-primary uppercase tracking-wider mb-1.5">Categoria</label>
+                      <select id="prod-category" required class="w-full bg-white/90 border border-violet-100 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200">
+                        <option value="roupa">Roupa</option>
+                        <option value="celulares">Celulares</option>
+                        <option value="acessorios">Acessórios</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="prod-photo" class="block text-[10px] font-bold text-primary uppercase tracking-wider mb-1.5">URL da Imagem</label>
+                    <input type="url" id="prod-photo" class="w-full bg-white/90 border border-violet-100 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200" placeholder="https://exemplo.com/foto.jpg">
+                  </div>
+
+                  <input type="hidden" id="editing-product-id" value="">
+
+                  <button type="submit" id="btn-submit-prod" class="w-full bg-secondary text-white font-heading font-extrabold text-xs tracking-wider uppercase py-3.5 rounded-xl hover:bg-amber-600 shadow-md shadow-amber-200 transition-all duration-300 cursor-pointer">
+                    Publicar Produto
+                  </button>
+                </form>
+              </div>
+
+              <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-md">
+                  <h2 class="font-heading font-bold text-xl text-gray-900 mb-6">Os Meus Produtos</h2>
+                  
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-gray-600 border-collapse">
+                      <thead class="bg-gray-50 text-gray-400 text-[10px] font-bold uppercase tracking-wider border-b border-gray-100">
+                        <tr>
+                          <th class="p-3 pl-4">Produto</th>
+                          <th class="p-3">Preço</th>
+                          <th class="p-3 text-center">Stock</th>
+                          <th class="p-3 text-center">Status</th>
+                          <th class="p-3 pr-4 text-right">Ação</th>
+                        </tr>
+                      </thead>
+                      <tbody id="my-products-list" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                  </div>
+
+                  <div id="products-empty" class="hidden text-center py-12 text-gray-500">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-primary shadow-sm mb-4">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4 8 4 8-4zM4 11l8 4 8-4M4 15l8 4 8-4" /></svg>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-lg text-gray-900 mb-1">Ainda não há produtos publicados</h3>
+                    <p class="text-sm text-gray-500 mb-5">Começa por publicar o teu primeiro produto no catálogo.</p>
+                    <button id="btn-empty-state-publish" type="button" class="inline-flex items-center justify-center bg-secondary text-white font-heading font-extrabold text-[10px] uppercase tracking-wider px-4 py-2.5 rounded-xl hover:bg-amber-600 shadow-md shadow-amber-200 transition-all duration-300 cursor-pointer">
+                      Publicar o meu primeiro produto
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="section-store" class="panel-section hidden">
+            <div class="mb-6">
+              <h1 class="font-heading font-extrabold text-3xl text-gray-950 mb-1">A Minha Loja</h1>
+              <p class="text-sm text-gray-500">Atualize os detalhes da sua loja e mantenha o perfil público consistente.</p>
+            </div>
+
+            <div id="store-edit-section" class="bg-white rounded-3xl border border-gray-200 shadow-md overflow-hidden">
+              <div class="bg-primary px-5 py-4 sm:px-6 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div id="store-edit-logo" class="hidden h-12 w-12 rounded-full bg-white text-primary shadow-lg ring-4 ring-white/30 flex items-center justify-center font-heading font-black text-lg overflow-hidden"></div>
+                  <h2 class="font-heading font-extrabold text-xl text-white">Editar Loja</h2>
+                </div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-primary bg-white px-2.5 py-1 rounded-full">Dados atuais</span>
+              </div>
+              <div class="p-6 sm:p-8">
+                <form id="store-edit-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="store-name" class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Nome da Loja</label>
+                    <input type="text" id="store-name" required class="w-full bg-gray-50/50 border border-gray-200 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200">
+                  </div>
+                  <div>
+                    <label for="store-logo" class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Logo (URL)</label>
+                    <input type="url" id="store-logo" class="w-full bg-gray-50/50 border border-gray-200 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200">
+                  </div>
+                  <div class="md:col-span-2">
+                    <label for="store-desc" class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Descrição</label>
+                    <textarea id="store-desc" rows="3" class="w-full bg-gray-50/50 border border-gray-200 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200"></textarea>
+                  </div>
+                  <div>
+                    <label for="store-provincia" class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Província</label>
+                    <select id="store-provincia" required class="w-full bg-gray-50/50 border border-gray-200 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200">
+                      <option value="Maputo Cidade">Maputo Cidade</option>
+                      <option value="Maputo">Maputo</option>
+                      <option value="Gaza">Gaza</option>
+                      <option value="Inhambane">Inhambane</option>
+                      <option value="Sofala">Sofala</option>
+                      <option value="Manica">Manica</option>
+                      <option value="Tete">Tete</option>
+                      <option value="Zambézia">Zambézia</option>
+                      <option value="Nampula">Nampula</option>
+                      <option value="Niassa">Niassa</option>
+                      <option value="Cabo Delgado">Cabo Delgado</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="store-cidade" class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Cidade</label>
+                    <input type="text" id="store-cidade" required class="w-full bg-gray-50/50 border border-gray-200 focus:border-primary focus:bg-white rounded-xl px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200">
+                  </div>
+                  <div class="md:col-span-2">
+                    <button type="submit" id="btn-save-store" class="w-full bg-primary text-white font-heading font-extrabold text-xs tracking-wider uppercase py-3.5 rounded-xl hover:bg-violet-700 shadow-md shadow-violet-200 transition-all duration-300 cursor-pointer">
+                      Guardar Alterações
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section id="section-finance" class="panel-section hidden">
+            <div class="mb-6">
+              <h1 class="font-heading font-extrabold text-3xl text-gray-950 mb-1">Financeiro</h1>
+              <p class="text-sm text-gray-500">Consulta o teu saldo disponível e pendente.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-green-50/80 border border-green-100 rounded-3xl shadow-md p-6 ring-1 ring-white/60">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-green-100 text-green-700 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.657 0 3 .895 3 2m-3-2V6m0 12v2m-5-8H4m16 0h-3" /></svg>
+                  </span>
+                  <span class="text-[10px] font-bold text-green-700 bg-green-100 border border-green-200 px-2 py-1 rounded-full">Disponível</span>
+                </div>
+                <p class="text-[10px] font-bold text-green-800 uppercase tracking-wider mb-2">Saldo disponível</p>
+                <div id="finance-saldo-disponivel" class="font-heading font-extrabold text-4xl text-green-700">0 MZN</div>
+              </div>
+
+              <div class="bg-amber-50/80 border border-amber-100 rounded-3xl shadow-md p-6 ring-1 ring-white/60">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  </span>
+                  <span class="text-[10px] font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2 py-1 rounded-full">Pendente</span>
+                </div>
+                <p class="text-[10px] font-bold text-amber-800 uppercase tracking-wider mb-2">Saldo pendente</p>
+                <div id="finance-saldo-pendente" class="font-heading font-extrabold text-4xl text-amber-700">0 MZN</div>
+              </div>
+            </div>
+
+            <div class="mt-6 bg-white rounded-3xl border border-gray-200 shadow-md p-5">
+              <p class="text-sm text-gray-600">O levantamento de saldo estará disponível após o lançamento dos pagamentos.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Firebase Script Integration -->
+  <script type="module">
+    import { auth, db } from './src/firebase.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { collection, query, where, getDocs, doc, getDoc, addDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { initProtectedPage } from './src/protected-loader.js';
+
+    const vendedorLoader = document.getElementById('vendedor-loader');
+    const productForm = document.getElementById('product-form');
+    const btnSubmitProd = document.getElementById('btn-submit-prod');
+    const myProductsList = document.getElementById('my-products-list');
+    const productsEmpty = document.getElementById('products-empty');
+    const lojaInfoCard = document.getElementById('loja-info-card');
+    const lojaLogoWrap = document.getElementById('loja-logo-wrap');
+    const lojaNomeDisplay = document.getElementById('loja-nome-display');
+    const lojaLocDisplay = document.getElementById('loja-loc-display');
+    const lojaStatusBadge = document.getElementById('loja-status-badge');
+    const storeEditForm = document.getElementById('store-edit-form');
+    const dashboardProdutosAtivos = document.getElementById('dashboard-produtos-ativos');
+    const dashboardProdutosPendentes = document.getElementById('dashboard-produtos-pendentes');
+    const dashboardTotalProdutos = document.getElementById('dashboard-total-produtos');
+    const productFormTitle = document.getElementById('product-form-title');
+    const productFormMode = document.getElementById('product-form-mode');
+    const editingProductIdField = document.getElementById('editing-product-id');
+    const ordersList = document.getElementById('orders-list');
+    const ordersEmpty = document.getElementById('orders-empty');
+    const financeSaldoDisponivel = document.getElementById('finance-saldo-disponivel');
+    const financeSaldoPendente = document.getElementById('finance-saldo-pendente');
+    const sidebarStoreLogo = document.getElementById('sidebar-store-logo');
+    const sidebarStoreName = document.getElementById('sidebar-store-name');
+
+    let currentUser = null;
+    let currentLojaId = null;
+    const { hideLoader } = initProtectedPage({ loaderId: 'vendedor-loader', contentId: 'main-dashboard' });
+    let currentLoja = null;
+
+    const userMenuContainer = document.getElementById('user-menu-container');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+    const panelSections = document.querySelectorAll('.panel-section');
+    const sectionActionButtons = document.querySelectorAll('[data-section-target]');
+
+    function showSection(sectionKey) {
+      panelSections.forEach(section => {
+        const shouldShow = section.id === `section-${sectionKey}`;
+        section.classList.toggle('hidden', !shouldShow);
+      });
+
+      sidebarLinks.forEach(link => {
+        const isActive = link.dataset.section === sectionKey;
+        link.classList.toggle('bg-white/10', isActive);
+        link.classList.toggle('text-white', isActive);
+        link.classList.toggle('text-violet-100', !isActive);
+        link.classList.toggle('hover:bg-white/10', true);
+      });
+    }
+
+    function formatPrice(price) {
+      return new Intl.NumberFormat('pt-MZ', { style: 'decimal', minimumFractionDigits: 0 }).format(price || 0) + ' MZN';
+    }
+
+    async function resolveLojaIdFromOwner(uid) {
+      try {
+        const userDoc = await getDoc(doc(db, 'utilizadores', uid));
+        if (userDoc.exists() && userDoc.data().lojaId) {
+          return userDoc.data().lojaId;
+        }
+
+        const lojaQuery = query(collection(db, 'lojas'), where('donoId', '==', uid));
+        const lojaSnap = await getDocs(lojaQuery);
+        if (!lojaSnap.empty) {
+          return lojaSnap.docs[0].id;
+        }
+      } catch (e) {
+        console.warn('Erro ao resolver loja do utilizador:', e);
+      }
+      return null;
+    }
+
+    // Check auth & role
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        const currentPage = encodeURIComponent(window.location.href);
+        window.location.href = `login.html?redirect=${currentPage}`;
+        return;
+      }
+
+      try {
+        const userDoc = await getDoc(doc(db, 'utilizadores', user.uid));
+        let name = 'Utilizador';
+        let roles = [];
+        let isAdmin = false;
+        
+        if (userDoc.exists()) {
+          const data = userDoc.data();
+          name = data.nome || name;
+          roles = data.papeis || [];
+          isAdmin = data.isAdmin || false;
+        }
+
+        // Render dynamic menu
+        let dropdownItems = `
+          <a href="conta.html" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 font-medium transition-colors">Minha Conta</a>
+        `;
+        
+        if (roles.includes('vendedor')) {
+          dropdownItems += `
+            <a href="painel-vendedor.html" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 font-medium transition-colors border-t border-gray-100 font-semibold text-primary">Painel de Vendedor</a>
+          `;
+        }
+        if (roles.includes('afiliado')) {
+          dropdownItems += `
+            <a href="painel-afiliado.html" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 font-medium transition-colors border-t border-gray-100 font-semibold text-secondary">Painel de Afiliado</a>
+          `;
+        }
+        if (isAdmin) {
+          dropdownItems += `
+            <a href="admin.html" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 font-medium transition-colors border-t border-gray-100">Painel Admin</a>
+          `;
+        }
+        
+        dropdownItems += `
+          <button id="btn-logout-header" class="w-full text-left block px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 font-semibold transition-colors border-t border-gray-100 cursor-pointer">Sair</button>
+        `;
+        
+        userMenuContainer.innerHTML = `
+          <div class="relative group">
+            <button class="inline-flex items-center gap-1.5 bg-transparent hover:bg-white/10 text-white font-semibold text-xs py-1.5 px-2.5 rounded-xl transition-all duration-200 cursor-pointer outline-none">
+              <div class="h-7 w-7 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                ${name.charAt(0).toUpperCase()}
+              </div>
+              <span class="hidden sm:inline font-bold text-xs">Olá, ${name.split(' ')[0]}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <!-- Dropdown Menu -->
+            <div class="absolute right-0 mt-1 w-48 bg-white border border-gray-200 rounded-2xl shadow-xl py-1.5 hidden group-hover:block z-50">
+              ${dropdownItems}
+            </div>
+          </div>
+        `;
+        
+        document.getElementById('btn-logout-header').addEventListener('click', async () => {
+          import("https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js").then(async ({ signOut }) => {
+            await signOut(auth);
+            window.location.href = 'index.html';
+          });
+        });
+
+        // Guard Seller access
+        if (roles.includes('vendedor')) {
+          currentUser = user;
+
+          // Debug lojaId read from perfil do utilizador
+          const lojaId = userDoc.exists() ? userDoc.data().lojaId : null;
+          console.log('Loja ID lido do perfil do utilizador:', lojaId);
+
+          currentLojaId = lojaId || (await resolveLojaIdFromOwner(user.uid)) || null;
+
+          if (currentLojaId) {
+            try {
+              const lojaDoc = await getDoc(doc(db, 'lojas', currentLojaId));
+              if (lojaDoc.exists()) {
+                currentLoja = { id: lojaDoc.id, ...lojaDoc.data() };
+                renderLojaCard(currentLoja);
+                prefillStoreForm();
+                hideLoader();
+                await loadDashboardStats();
+                await loadMyProducts();
+                await loadOrders();
+                await loadFinanceSummary();
+                showSection('overview');
+                return;
+              }
+            } catch (e) {
+              console.warn('Erro ao carregar loja:', e);
+            }
+          }
+
+          hideLoader();
+          showIncompleteSellerState();
+        } else {
+          // Not vendedor, redirect to account
+          window.location.href = 'conta.html';
+        }
+      } catch (err) {
+        console.error("Erro ao verificar vendedor:", err);
+        window.location.href = 'conta.html';
+      }
+    });
+
+    // Render the "Minha Loja" info card at the top of the panel
+    function renderLojaCard(loja) {
+      if (!lojaInfoCard) return;
+      lojaInfoCard.classList.remove('hidden');
+
+      if (loja.logo) {
+        lojaLogoWrap.innerHTML = `<img src="${loja.logo}" alt="Logo" class="h-14 w-14 rounded-2xl object-cover">`;
+        if (sidebarStoreLogo) {
+          sidebarStoreLogo.innerHTML = `<img src="${loja.logo}" alt="Logo da loja" class="h-12 w-12 rounded-2xl object-cover">`;
+        }
+      } else {
+        const firstLetter = (loja.nome || 'L').charAt(0).toUpperCase();
+        lojaLogoWrap.textContent = firstLetter;
+        if (sidebarStoreLogo) {
+          sidebarStoreLogo.textContent = firstLetter;
+        }
+      }
+
+      lojaNomeDisplay.textContent = loja.nome || 'A minha Loja';
+      sidebarStoreName.textContent = loja.nome || 'A minha Loja';
+      lojaLocDisplay.textContent = [loja.cidade, loja.provincia].filter(Boolean).join(', ') || 'Localização não definida';
+
+      if (loja.aprovada) {
+        lojaStatusBadge.textContent = 'Aprovada';
+        lojaStatusBadge.className = 'text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full border bg-green-50 text-green-700 border-green-100';
+      } else {
+        lojaStatusBadge.textContent = 'Pendente de Aprovação';
+        lojaStatusBadge.className = 'text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full border bg-amber-50 text-amber-700 border-amber-100';
+      }
+    }
+
+    function resetProductForm() {
+      productForm.reset();
+      editingProductIdField.value = '';
+      productFormTitle.textContent = 'Publicar Novo Produto';
+      productFormMode.textContent = 'Novo';
+      btnSubmitProd.textContent = 'Publicar Produto';
+      btnSubmitProd.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+      btnSubmitProd.classList.add('bg-primary', 'hover:bg-violet-700');
+    }
+
+    function prefillProductForm(product, productId) {
+      document.getElementById('prod-name').value = product.nome || '';
+      document.getElementById('prod-desc').value = product.descricao || '';
+      document.getElementById('prod-price').value = product.preco || '';
+      document.getElementById('prod-promotional-price').value = product.precoPromocional || '';
+      document.getElementById('prod-commission').value = product.comissaoAfiliado || '';
+      document.getElementById('prod-stock').value = product.stock ?? 0;
+      document.getElementById('prod-category').value = product.categoria || 'roupa';
+      document.getElementById('prod-photo').value = (product.fotos && product.fotos[0]) || '';
+      editingProductIdField.value = productId;
+      productFormTitle.textContent = 'Editar Produto';
+      productFormMode.textContent = 'Edição';
+      btnSubmitProd.textContent = 'Guardar Alterações';
+      btnSubmitProd.classList.remove('bg-primary', 'hover:bg-violet-700');
+      btnSubmitProd.classList.add('bg-amber-500', 'hover:bg-amber-600');
+      productForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function prefillStoreForm() {
+      if (!currentLoja) return;
+      document.getElementById('store-name').value = currentLoja.nome || '';
+      document.getElementById('store-logo').value = currentLoja.logo || '';
+      document.getElementById('store-desc').value = currentLoja.descricao || '';
+      document.getElementById('store-provincia').value = currentLoja.provincia || 'Maputo Cidade';
+      document.getElementById('store-cidade').value = currentLoja.cidade || '';
+
+      const logoEl = document.getElementById('store-edit-logo');
+      if (currentLoja.logo) {
+        logoEl.classList.remove('hidden');
+        logoEl.innerHTML = `<img src="${currentLoja.logo}" alt="Logo da loja" class="h-12 w-12 rounded-full object-cover">`;
+      } else {
+        logoEl.classList.remove('hidden');
+        logoEl.textContent = (currentLoja.nome || 'L').charAt(0).toUpperCase();
+      }
+    }
+
+    function showIncompleteSellerState() {
+      const incompleteState = document.getElementById('seller-incomplete-state');
+      const dashboardArea = document.getElementById('main-dashboard');
+      const painelSections = document.querySelectorAll('.panel-section');
+      if (incompleteState) {
+        incompleteState.classList.remove('hidden');
+      }
+      painelSections.forEach(section => section.classList.add('hidden'));
+      if (dashboardArea) {
+        dashboardArea.classList.add('bg-amber-50');
+      }
+    }
+
+    async function loadDashboardStats() {
+      if (!currentLojaId) {
+        dashboardProdutosAtivos.textContent = '0';
+        dashboardProdutosPendentes.textContent = '0';
+        dashboardTotalProdutos.textContent = '0';
+        return;
+      }
+
+      const q = query(collection(db, 'produtos'), where('lojaId', '==', currentLojaId));
+      const snap = await getDocs(q);
+
+      let ativos = 0;
+      let pendentes = 0;
+      snap.forEach(docSnap => {
+        const product = docSnap.data();
+        if (product.ativo === true) {
+          ativos += 1;
+        }
+        if (product.aprovado === false) {
+          pendentes += 1;
+        }
+      });
+
+      dashboardProdutosAtivos.textContent = String(ativos);
+      dashboardProdutosPendentes.textContent = String(pendentes);
+      dashboardTotalProdutos.textContent = String(snap.size);
+    }
+
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', () => showSection(link.dataset.section));
+    });
+
+    sectionActionButtons.forEach(button => {
+      button.addEventListener('click', () => showSection(button.dataset.sectionTarget));
+    });
+
+    async function loadOrders() {
+      ordersList.innerHTML = '';
+
+      if (!currentLojaId) {
+        ordersEmpty.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const q = query(collection(db, 'vendas'), where('lojaId', '==', currentLojaId));
+        const snap = await getDocs(q);
+
+        if (snap.size === 0) {
+          ordersEmpty.classList.remove('hidden');
+          return;
+        }
+
+        ordersEmpty.classList.add('hidden');
+
+        snap.forEach((docSnap) => {
+          const sale = docSnap.data();
+          const status = (sale.status || 'pendente').toLowerCase();
+          const productName = sale.nomeProduto || sale.nome || 'Produto sem nome';
+          const buyerName = sale.nomeComprador || sale.comprador || 'Comprador desconhecido';
+          const location = [sale.cidadeEntrega, sale.provinciaEntrega].filter(Boolean).join(', ') || sale.localizacaoEntrega || '—';
+          const valor = Number(sale.valor || 0);
+
+          let statusClass = 'bg-amber-50 text-amber-700 border-amber-100';
+          let statusText = 'Pendente';
+          if (status === 'confirmado') {
+            statusClass = 'bg-green-50 text-green-700 border-green-100';
+            statusText = 'Confirmado';
+          } else if (status === 'entregue') {
+            statusClass = 'bg-violet-50 text-primary border-violet-100';
+            statusText = 'Entregue';
+          } else if (status === 'cancelado') {
+            statusClass = 'bg-red-50 text-red-700 border-red-100';
+            statusText = 'Cancelado';
+          }
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-violet-50/40 transition-colors';
+          tr.innerHTML = `
+            <td class="p-3 pl-4 font-bold text-gray-800">${productName}</td>
+            <td class="p-3 font-semibold text-gray-700">${buyerName}</td>
+            <td class="p-3 font-extrabold text-gray-900">${formatPrice(valor)}</td>
+            <td class="p-3 text-gray-700">${location}</td>
+            <td class="p-3 text-center">
+              <span class="inline-flex items-center justify-center border text-[9px] font-bold px-2 py-0.5 rounded-full ${statusClass}">${statusText}</span>
+            </td>
+          `;
+          ordersList.appendChild(tr);
+        });
+      } catch (err) {
+        console.error('Erro ao carregar pedidos:', err);
+        ordersEmpty.classList.remove('hidden');
+      }
+    }
+
+    async function loadFinanceSummary() {
+      if (!currentUser) {
+        financeSaldoDisponivel.textContent = '0 MZN';
+        financeSaldoPendente.textContent = '0 MZN';
+        return;
+      }
+
+      try {
+        const userDoc = await getDoc(doc(db, 'utilizadores', currentUser.uid));
+        const data = userDoc.exists() ? userDoc.data() : {};
+        const saldoDisponivel = Number(data.saldoDisponivel || 0);
+        const saldoPendente = Number(data.saldoPendente || 0);
+
+        financeSaldoDisponivel.textContent = formatPrice(saldoDisponivel);
+        financeSaldoPendente.textContent = formatPrice(saldoPendente);
+      } catch (err) {
+        console.error('Erro ao carregar financeiro:', err);
+        financeSaldoDisponivel.textContent = '0 MZN';
+        financeSaldoPendente.textContent = '0 MZN';
+      }
+    }
+
+    // Publish / Edit product
+    productForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const nome = document.getElementById('prod-name').value.trim();
+      const descricao = document.getElementById('prod-desc').value.trim();
+      const preco = Number(document.getElementById('prod-price').value);
+      const precoPromocionalValue = document.getElementById('prod-promotional-price').value;
+      const precoPromocional = precoPromocionalValue ? Number(precoPromocionalValue) : null;
+      const comissao = Number(document.getElementById('prod-commission').value);
+      const stock = Number(document.getElementById('prod-stock').value);
+      const categoria = document.getElementById('prod-category').value;
+      const fotoUrl = document.getElementById('prod-photo').value.trim();
+      const editingProductId = editingProductIdField.value;
+
+      // Inherit location from loja
+      const provincia = currentLoja?.provincia || '';
+      const cidade = currentLoja?.cidade || '';
+
+      if (!currentLojaId || !currentLoja) {
+        alert('Não foi possível identificar a tua loja. Volta à conta e tenta novamente.');
+        return;
+      }
+
+      if (currentLoja.aprovada !== true) {
+        alert('A tua loja ainda está pendente de aprovação. Só poderás publicar produtos depois de ser aprovada.');
+        return;
+      }
+
+      if (!nome || !descricao || !preco || !comissao || !stock) {
+        alert('Preencha nome, descrição, preço, comissão e stock do produto.');
+        return;
+      }
+
+        if (precoPromocional !== null && precoPromocional > 0 && precoPromocional >= preco) {
+          alert('O preço promocional deve ser menor que o preço normal.');
+          return;
+        }
+      try {
+        const productData = {
+          nome,
+          descricao,
+          preco,
+          precoPromocional: precoPromocional !== null && precoPromocional > 0 ? precoPromocional : null,
+          comissaoAfiliado: comissao,
+          categoria,
+          provincia,
+          cidade,
+          zonasEntrega: [],
+          fotos: fotoUrl ? [fotoUrl] : [],
+          lojaId: currentLojaId || null,
+          stock,
+          destaque: false,
+          destaqueExpiraEm: null
+        };
+
+        if (editingProductId) {
+          await updateDoc(doc(db, 'produtos', editingProductId), productData);
+          alert('Produto atualizado com sucesso.');
+        } else {
+          await addDoc(collection(db, 'produtos'), {
+            ...productData,
+            aprovado: false,
+            ativo: true,
+            criadoEm: serverTimestamp()
+          });
+          alert('Produto publicado com sucesso! Aguarda aprovação do administrador.');
+        }
+
+        resetProductForm();
+        await loadDashboardStats();
+        await loadMyProducts();
+      } catch (error) {
+        console.error('Erro ao guardar produto:', error);
+        alert('Erro ao guardar produto. Tente novamente.');
+      } finally {
+        btnSubmitProd.disabled = false;
+        btnSubmitProd.textContent = editingProductId ? 'Guardar Alterações' : 'Publicar Produto';
+      }
+    });
+
+    storeEditForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!currentLojaId) {
+        alert('A loja atual ainda não está disponível.');
+        return;
+      }
+
+      const nome = document.getElementById('store-name').value.trim();
+      const logo = document.getElementById('store-logo').value.trim();
+      const descricao = document.getElementById('store-desc').value.trim();
+      const provincia = document.getElementById('store-provincia').value;
+      const cidade = document.getElementById('store-cidade').value.trim();
+
+      if (!nome || !cidade) {
+        alert('Preencha o nome da loja e a cidade antes de guardar.');
+        return;
+      }
+
+      const saveBtn = document.getElementById('btn-save-store');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'A guardar...';
+
+      try {
+        const lojaRef = doc(db, 'lojas', currentLojaId);
+        await updateDoc(lojaRef, {
+          nome,
+          logo,
+          descricao,
+          provincia,
+          cidade
+        });
+
+        currentLoja = {
+          ...(currentLoja || {}),
+          id: currentLojaId,
+          nome,
+          logo,
+          descricao,
+          provincia,
+          cidade
+        };
+
+        renderLojaCard(currentLoja);
+        alert('Loja atualizada com sucesso.');
+      } catch (err) {
+        console.error('Erro ao editar loja:', err);
+        alert('Erro ao guardar alterações da loja.');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Guardar Alterações';
+      }
+    });
+
+    // Load Seller's products using lojaId as the source of truth
+    async function loadMyProducts() {
+      try {
+        myProductsList.innerHTML = '';
+
+        if (!currentLojaId) {
+          productsEmpty.classList.remove('hidden');
+          return;
+        }
+
+        const q = query(collection(db, 'produtos'), where('lojaId', '==', currentLojaId));
+        const snap = await getDocs(q);
+
+        if (snap.size === 0) {
+          productsEmpty.classList.remove('hidden');
+          const emptyCta = document.getElementById('btn-empty-state-publish');
+          if (emptyCta) {
+            emptyCta.addEventListener('click', () => {
+              document.getElementById('product-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+              document.getElementById('prod-name').focus();
+            });
+          }
+          return;
+        }
+
+        productsEmpty.classList.add('hidden');
+
+        snap.forEach(documentDoc => {
+          const product = documentDoc.data();
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-gray-50/50 transition-colors';
+
+          let statusHtml = '';
+          if (product.aprovado === false) {
+            statusHtml = `<span class="bg-amber-50 text-amber-700 border border-amber-100 text-[9px] font-bold px-2 py-0.5 rounded-full">Pendente</span>`;
+          } else if (product.ativo === true) {
+            statusHtml = `<span class="bg-green-50 text-green-700 border border-green-100 text-[9px] font-bold px-2 py-0.5 rounded-full">Ativo</span>`;
+          } else {
+            statusHtml = `<span class="bg-gray-100 text-gray-600 border border-gray-200 text-[9px] font-bold px-2 py-0.5 rounded-full">Pausado</span>`;
+          }
+
+          const buttonText = product.ativo ? 'Pausar' : 'Ativar';
+          const buttonClass = product.ativo ? 'bg-amber-50 text-amber-700 hover:bg-amber-100' : 'bg-green-50 text-green-700 hover:bg-green-100';
+
+          tr.innerHTML = `
+            <td class="p-3 pl-4 font-bold text-gray-800">${product.nome}</td>
+            <td class="p-3 font-semibold text-gray-900">${product.preco} MZN</td>
+            <td class="p-3 text-center font-semibold text-gray-700">${product.stock ?? 0}</td>
+            <td class="p-3 text-center">${statusHtml}</td>
+            <td class="p-3 pr-4 text-right space-x-2">
+              <button data-id="${documentDoc.id}" data-ativo="${product.ativo}" class="btn-toggle-active ${buttonClass} font-bold text-[10px] uppercase px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer">
+                ${buttonText}
+              </button>
+              <button data-id="${documentDoc.id}" class="btn-edit-product bg-violet-50 text-primary hover:bg-violet-100 font-bold text-[10px] uppercase px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer">
+                Editar
+              </button>
+            </td>
+          `;
+          myProductsList.appendChild(tr);
+        });
+
+        document.querySelectorAll('.btn-toggle-active').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            const prodId = e.currentTarget.dataset.id;
+            const currentAtivo = e.currentTarget.dataset.ativo === 'true';
+            try {
+              const productRef = doc(db, 'produtos', prodId);
+              await updateDoc(productRef, {
+                ativo: !currentAtivo
+              });
+              await loadDashboardStats();
+              await loadMyProducts();
+            } catch (err) {
+              console.error(err);
+            }
+          });
+        });
+
+        document.querySelectorAll('.btn-edit-product').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            const prodId = e.currentTarget.dataset.id;
+            const productRef = doc(db, 'produtos', prodId);
+            const productSnap = await getDoc(productRef);
+            if (productSnap.exists()) {
+              prefillProductForm(productSnap.data(), prodId);
+            }
+          });
+        });
+
+      } catch (err) {
+        console.error("Erro ao carregar produtos:", err);
+      }
+    }
+  </script>
+</body>
+</html>
